@@ -937,7 +937,7 @@ h1 { font-weight: 800; letter-spacing: -0.01em; }
   .up-next { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'label left' 'title title' 'when when' 'bar bar'; padding: 12px 16px; }
   .up-next-title { font-size: 24px; }
   .up-next-left { font-size: 22px; }
-  }
+}
 
 /* Meals */
 .today-strip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: stretch; }
@@ -996,7 +996,8 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 .pantry-section .shop-items { padding: 0; width: 100%; }
 @media (max-width: 900px) { .today-strip { grid-template-columns: 1fr; } }
 @media print {
-  .screen-header, .tabs, .editor-row, .add-step, .notice, .dinner-tonight,   .screen, .edit-surface { background: #fff !important; border: 0; padding: 0; }
+  .screen-header, .tabs, .editor-row, .add-step, .notice, .dinner-tonight { display: none !important; }
+  .screen, .edit-surface { background: #fff !important; border: 0; padding: 0; }
   .shop-aisle { box-shadow: none; break-inside: avoid; }
 }
 /* Every labelled date, time and select box gets the same touch size. */
@@ -1034,7 +1035,7 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 
 /* Today on the wall fits the screen exactly: each child's list scrolls inside its own column. */
 .screen--fit { height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 16px; }
-.screen--fit > .screen-header, .screen--fit > .screen--fit > .today-layout, .screen--fit > .child-board { flex: 1 1 auto; min-height: 0; }
+.screen--fit > .today-layout, .screen--fit > .child-board { flex: 1 1 auto; min-height: 0; }
 .screen--fit .today-layout { align-items: stretch; }
 .screen--fit .today-layout > .child-board { height: 100%; min-height: 0; align-items: stretch; }
 .screen--fit .today-panel { overflow-y: auto; min-height: 0; }
@@ -1058,6 +1059,8 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
   pointer-events: none;
 }
 .screen:not(.screen--fit) .scroll-more { display: none; }
+
+.screen--fit > .screen-header, .screen--fit > .today-strip, .screen--fit > .dinner-tonight { flex: none; }
 
 /* Shorter cards for long lists; the whole card stays the tap target. */
 .child-column .step { min-height: 64px; }
