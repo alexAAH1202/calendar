@@ -895,7 +895,6 @@ h1 { font-weight: 800; letter-spacing: -0.01em; }
 .finish-by--soon { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 60%, #000); }
 .finish-by--verySoon, .finish-by--now { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--accent) 80%, #000); }
 .finish-by--verySoon .finish-by-text, .finish-by--now .finish-by-text { font-size: 23px; font-weight: 800; }
-.finish-by--past { margin: 0; font-size: 18px; color: var(--muted); background: transparent; }
 
 .editor-row--start { justify-content: flex-start; align-items: flex-end; }
 .editor-row--start .panel-text { flex-basis: 100%; }
@@ -1193,3 +1192,4 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 .child-column .step-title { line-height: 1.2; }
 /* On a phone the chosen text size is scaled down a little, so steps fit the narrow column. */
 @media (max-width: 899px) { .child-column .step-title { font-size: calc(var(--child-text) * 0.8); } }
+.event-leave { display: block; font-weight: 800; color: var(--text); font-size: 0.95em; }

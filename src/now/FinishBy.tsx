@@ -9,9 +9,8 @@ export function FinishBy({ finishBy, now, stepsLeft, label = 'Finish by' }: { fi
   const [h, m] = finishBy.split(':').map(Number);
   const time = `${h % 12 || 12}:${String(m).padStart(2, '0')}`;
   const steps = `${stepsLeft} ${stepsLeft === 1 ? 'step' : 'steps'} to go`;
-  if (left <= 0) {
-    return <p className="finish-by finish-by--past">{label} {time} has passed · {steps}</p>;
-  }
+  // Once the time has passed, say nothing: no "has passed", no clock.
+  if (left <= 0) return null;
   return (
     <div className={`finish-by finish-by--${urgency(left)}`}>
       <span className="finish-by-text">{label} {time} · {minutesText(left)} left · {steps}</span>

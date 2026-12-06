@@ -86,7 +86,7 @@ export function ChildColumn({ person, day, tod, now }: { person: Person; day: st
         <span className="child-tod">{TIME_LABELS[tod]}</span>
       </header>
       <div className="column-stats">
-        <RewardBar personId={person.id} />
+        <RewardBar personId={person.id} onlyAfterChore />
         {steps.length > 0 && set.loaded && dayLoaded && (
           <div className="progress" aria-label={progressText(doneCount, steps.length)}>
             <span className="progress-text">{progressText(doneCount, steps.length)}</span>

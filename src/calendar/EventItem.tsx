@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { format } from 'date-fns';
 import { Avatar } from '../components/Avatar';
-import { extrasKey } from '../now/upNext';
+import { useLeaveFor } from '../now/LeaveContext';
 import { useCalendarData } from './CalendarContext';
 import { timeLabel } from './dates';
 import type { CalEvent } from './types';
@@ -17,8 +17,9 @@ export function EventItem({ event, day, compact = false, onEdit }: {
   const cal = useCalendarData();
   const c = cal.calendarFor(event);
   const by = cal.addedBy(event);
-  const travel = event.allDay ? 0 : Math.max(0, cal.travel[extrasKey(event)] ?? 0);
-  const leave = travel ? ` · leave ${format(event.start! - travel * 60_000, 'h:mm a').toLowerCase()}` : '';
+  // When to leave: travel set by hand, or Google Maps for the next event today. Just the time, no countdown.
+  const travel = useLeaveFor()(event);
+  const leaveAt = travel ? format(event.start! - travel.minutes * 60_000, 'h:mm a').toLowerCase() : '';
   // Who it is for: their badges (and their names in words), else the calendar's own badge.
   const forPeople = cal.whoFor(event).map((id) => cal.lanePeople.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p);
   const forNames = forPeople.map((p) => p.name).join(', ');
@@ -29,7 +30,10 @@ export function EventItem({ event, day, compact = false, onEdit }: {
       )}
       <span className="event-text">
         <span className="event-title">{event.title}</span>
-        <span className="event-time">{timeLabel(event, day)}{leave}{compact && forNames ? ` · ${forNames}` : ''}</span>
+        <span className="event-time">{timeLabel(event, day)}{compact && forNames ? ` · ${forNames}` : ''}</span>
+        {travel && (
+          <span className="event-leave">🚗 Leave {leaveAt}{compact ? '' : ` · ${travel.label}`}</span>
+        )}
         {!compact && (
           <span className="event-meta">
             {c?.label}

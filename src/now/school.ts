@@ -33,3 +33,12 @@ export function schoolDoneMessage(now: Date, tod: string, s: SchoolSettings): st
 export function forSchoolDay<T extends { when?: 'school' | 'off' }>(items: T[], schoolDay: boolean): T[] {
   return items.filter((i) => !i.when || (i.when === 'school') === schoolDay);
 }
+
+/** On school days the morning list goes away an hour after leaving for school ("HH:mm"), else undefined. */
+export function morningEndsAt(now: Date, s: SchoolSettings): string | undefined {
+  const leave = schoolLeaveAt(now, s);
+  if (!leave) return undefined;
+  const [h, m] = leave.split(':').map(Number);
+  const t = h * 60 + m + 60;
+  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+}

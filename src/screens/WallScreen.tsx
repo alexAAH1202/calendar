@@ -10,6 +10,8 @@ import { Tabs } from '../components/Tabs';
 import { useIdleExit } from '../components/useIdleExit';
 import { useStore } from '../data/StoreContext';
 import { timeOfDayAt } from '../data/timeOfDay';
+import { DEFAULT_SCHOOL, morningEndsAt, type SchoolSettings } from '../now/school';
+import { useSettingsDoc } from '../now/useSettingsDoc';
 import { usePeople } from '../data/usePeople';
 import { dayKey } from '../date/dayKey';
 import { useNow } from '../date/useNow';
@@ -49,7 +51,8 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
   const store = useStore();
   const now = useNow();
   const day = dayKey(now);
-  const tod = timeOfDayAt(now);
+  const school = useSettingsDoc<SchoolSettings>(store, 'school', DEFAULT_SCHOOL).value;
+  const tod = timeOfDayAt(now, undefined, morningEndsAt(now, school));
   const { children, adults, loaded } = usePeople(store);
   const [setup, setSetup] = useState(false);
   // Phones open on the family's Day list; the wall on Today. A home-screen shortcut can open another tab

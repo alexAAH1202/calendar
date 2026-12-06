@@ -1,5 +1,6 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { CalendarProvider } from './calendar/CalendarContext';
+import { LeaveProvider } from './now/LeaveContext';
 import { emailKey } from './calendar/useCalendar';
 import { useAuth } from './auth/useAuth';
 import { parentOf, useFamily } from './auth/useFamily';
@@ -35,7 +36,9 @@ function Routine({ store, parentTools, family = LOCAL_FAMILY }: { store: FamilyS
     <StoreContext.Provider value={store}>
       <FamilyInfoContext.Provider value={family}>
         <CalendarProvider>
-          <WallScreen isPhone={isPhone} parentTools={parentTools} />
+          <LeaveProvider>
+            <WallScreen isPhone={isPhone} parentTools={parentTools} />
+          </LeaveProvider>
         </CalendarProvider>
       </FamilyInfoContext.Provider>
     </StoreContext.Provider>
