@@ -1187,3 +1187,9 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 .lane-label.is-dragging { opacity: 0.4; }
 .lane-label { touch-action: manipulation; -webkit-touch-callout: none; user-select: none; }
 .lane-drag { padding: 6px 12px; border-radius: 10px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25); font-weight: 700; }
+
+/* Cards never squash: a long step grows its card and the list scrolls. */
+.child-column .step { flex: none; }
+.child-column .step-title { line-height: 1.2; }
+/* On a phone the chosen text size is scaled down a little, so steps fit the narrow column. */
+@media (max-width: 899px) { .child-column .step-title { font-size: calc(var(--child-text) * 0.8); } }
