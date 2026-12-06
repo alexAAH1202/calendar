@@ -20,7 +20,6 @@ import { RoutinesBoard } from './RoutinesBoard';
 import { WhoPicker } from '../components/WhoPicker';
 import { SetupScreen } from './SetupScreen';
 import { ColesButton } from '../wall/ColesButton';
-import { UpNextBar } from '../now/UpNextBar';
 import { DinnerTonight } from '../meals/DinnerTonight';
 import { MealsView } from '../meals/MealsView';
 import { inSleepWindow } from '../wall/schedule';
@@ -155,7 +154,6 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
       ) : calendar.configured ? (
         <>
           <div className="today-strip">
-            <UpNextBar now={now} />
             <DinnerTonight now={now} />
           </div>
           {children.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}

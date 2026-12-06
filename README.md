@@ -71,7 +71,7 @@ To try it on the tablet: run `npm run dev`, then open `http://<your-computer-ip>
 - **Google Maps:** Parent → Calendar → *Leave-by times from Google Maps*: home address, buffer (default 5 min),
   on/off, and a Test. For the next event with a place, the Apps Script (version 4, Apps Script's built-in Maps
   service: no API key, no billing) gives the driving time from home, with Maps' traffic forecast for the time you
-  would leave. Up next then says "27 min drive (traffic) + 5 min buffer · leave 9:28". Asked first within 6 hours of
+  would leave. Asked first within 6 hours of
   the event, then hourly, then every 15 minutes in the last 90 minutes; answers are kept on the device, and the script
   keeps each answer for 10 minutes. An event's travel can be "Automatic (Google Maps)" (the default), "No travel", or a
   time set by hand, which always wins. Needs a precise place on the event.
@@ -97,10 +97,7 @@ A 🍽 Meals tab with the family's own planner, now shared by every device (Fire
 
 ## Executive-function helpers
 
-- **Up next / leave by:** any timed event can have a travel time (kept in `eventExtras/{eventId}`, our data, not
-  Google's, so it works on repeating events and read-only calendars too). Today on the wall and the phone's Day list
-  start with "Up next: Swimming · 4:00 pm · 20 min travel · leave 3:40 pm · leave in 25 min" and a bar that shrinks
-  over the last hour. At 15, 5 and 1 minute the border and words get stronger; nothing flashes.
+- **Travel time:** any timed event can have a travel time (kept in `eventExtras/{eventId}`, our data, not Google's, so it works on repeating events and read-only calendars too). The Up next countdown bar was removed from the wall and phone.
 - **Finish by:** each routine list can have a finish time (Routines tab). Each child's column shows
   "Finish by 8:20 · 12 min left · 3 steps to go", stronger at 15 and 5 minutes, calm once passed.
 - **Brain dump:** ☆ picks up to three things for today ("Today's 3", also on the phone's Day list as "Your three

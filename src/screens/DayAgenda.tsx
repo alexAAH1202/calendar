@@ -20,7 +20,6 @@ import { starChange } from '../lists/stars';
 import { DEFAULT_SCHOOL, forSchoolDay, type SchoolSettings } from '../now/school';
 import { isSchoolDay } from '../school/vic';
 import { useSettingsDoc } from '../now/useSettingsDoc';
-import { UpNextBar } from '../now/UpNextBar';
 import { TodaysThree } from '../lists/TodaysThree';
 import { DinnerTonight } from '../meals/DinnerTonight';
 
@@ -113,7 +112,6 @@ export function DayAgenda({ children, now }: { children: Person[]; now: Date }) 
 
   return (
     <section className="agenda" aria-label={`The family’s ${format(selected, 'EEEE d MMMM')}`}>
-      {isToday && <UpNextBar now={now} />}
       {isToday && <DinnerTonight now={now} />}
       {isToday && <TodaysThree />}
       <WeekStrip selected={selected} today={now} onSelect={setSelected} />
