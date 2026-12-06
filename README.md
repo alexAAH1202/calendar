@@ -411,3 +411,12 @@ Screens never touch storage directly; they use the hooks in `src/data/`, which t
 
 - Hold a bar on the timeline (about a quarter of a second) and drag it to another person's row; dropping on Everyone clears it.
 - Order of precedence: the event's own choice, then a rule (Parent → Calendar → Assign automatically, or "Always use this for events titled…" in the event sheet), then a first name in the title, then the calendar's default people, then everyone.
+
+## Deploying from GitHub
+
+`.github/workflows/deploy.yml` tests, builds and deploys (hosting and Firestore rules) on every push to `main` or the working branch, and from the Actions tab (Run workflow). One-time setup: GitHub repo → Settings → Secrets and variables → Actions → New repository secret, for each of:
+
+- `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`: the values from `.env.local` (Firebase console → Project settings → Your apps).
+- `FIREBASE_TOKEN`: run `npx firebase-tools login:ci` on any computer with a browser and paste the token it prints.
+
+After a deploy, reload the app twice (service worker).
