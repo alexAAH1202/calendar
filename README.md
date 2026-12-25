@@ -447,3 +447,7 @@ Parent → Wall → Weather: search for the suburb and pick it (Open-Meteo, free
 
 - On Today, events that have finished disappear. The event on now gets a stronger edge and a "Now" label, and a thin red "Now · 10:30 am" line sits above what is still to come. All-day events stay.
 - An event can have **What to bring** ("togs, towel, goggles"; kept in `eventExtras`, so a repeating event keeps it every week). The night before, "🎒 Pack for Swimming: togs, towel, goggles" goes on the evening list of the children it is for (everyone when it is not assigned); that morning, "Take for Swimming: …" goes on their morning list. Adults with an all-day list get both.
+
+## Another app on the wall
+
+Parent → Wall → Another app on the wall: a tab name (e.g. "Life") and an https link. The tab appears in the top menu and shows that app inside the calendar; if the other site refuses to be shown inside another page, the note under it opens it on its own. The link is kept in the family's settings (`settings/otherApp`), not in this repository.

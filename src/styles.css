@@ -1230,3 +1230,8 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 .now-line::before, .now-line::after { content: ''; height: 2px; background: #c0392b; opacity: 0.6; }
 .now-line::before { width: 12px; }
 .now-line::after { flex: 1; }
+
+/* Another family app inside the wall. */
+.other-app { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
+.other-app-frame { flex: 1 1 auto; width: 100%; min-height: 60vh; border: 0; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.other-app-note { margin: 0; font-size: 13px; color: var(--muted); }

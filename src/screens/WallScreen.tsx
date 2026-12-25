@@ -21,6 +21,7 @@ import { DayAgenda } from './DayAgenda';
 import { RoutinesBoard } from './RoutinesBoard';
 import { WhoPicker } from '../components/WhoPicker';
 import { SetupScreen } from './SetupScreen';
+import { OtherAppView, useOtherApp } from '../wall/OtherApp';
 import { WeatherStrip } from '../weather/WeatherStrip';
 import { DinnerTonight } from '../meals/DinnerTonight';
 import { MealsView } from '../meals/MealsView';
@@ -33,7 +34,7 @@ import { useUpdateReady } from '../wall/useUpdateReady';
 import { useWakeLock } from '../wall/useWakeLock';
 import { useWallSettings } from '../wall/useWallSettings';
 
-type View = 'agenda' | 'today' | 'routines' | 'chores' | 'braindump' | 'meals' | 'week' | 'month';
+type View = 'agenda' | 'today' | 'routines' | 'chores' | 'braindump' | 'meals' | 'week' | 'month' | 'app';
 
 interface Props {
   /** A parent's phone: opens on the Day list, Setup behind a plain button. */
@@ -55,6 +56,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
   const tod = timeOfDayAt(now, undefined, morningEndsAt(now, school));
   // Home screen: the children's columns rest (no steps) between the end of the morning list and 4 pm.
   const listsNow = listsShownAt(tod, now);
+  const otherApp = useOtherApp();
   const { children, adults, listPeople, loaded } = usePeople(store);
   const [setup, setSetup] = useState(false);
   // Phones open on the family's Day list; the wall on Today. A home-screen shortcut can open another tab
@@ -111,7 +113,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
   const shownKids = who === 'all' ? listPeople : listPeople.filter((c) => c.id === who);
   const whoPicker = <WhoPicker children={listPeople} value={listPeople.some((c) => c.id === who) ? who : 'all'} onChange={setWho} />;
   return (
-    <main className={`screen ${childView ? 'screen--child' : ''} screen--wide ${view === 'today' || (view === 'routines' && !isPhone) ? 'screen--fit' : ''}`}>
+    <main className={`screen ${childView ? 'screen--child' : ''} screen--wide ${view === 'today' || view === 'app' || (view === 'routines' && !isPhone) ? 'screen--fit' : ''}`}>
       <header className="screen-header">
         {dateLine}
         <Tabs<View> label="View" value={view} onChange={setView} withIcons
@@ -123,6 +125,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
             { value: 'meals', label: 'Meals', icon: '🍽' },
             { value: 'week', label: 'Calendar', icon: '🗓️' },
             { value: 'month', label: 'Month', icon: '📅' },
+            ...(otherApp.on ? [{ value: 'app' as const, label: otherApp.name, icon: '🧭' }] : []),
           ]} />
         <div className="header-controls">
           {isPhone && updateReady && (
@@ -137,7 +140,9 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
         </div>
       </header>
 
-      {view === 'agenda' ? (
+      {view === 'app' ? (
+        <OtherAppView />
+      ) : view === 'agenda' ? (
         <DayAgenda children={children} routinePeople={listPeople} now={now} />
       ) : view === 'routines' ? (
         <RoutinesBoard children={shownKids} day={day} now={now} currentTod={tod} who={whoPicker} />
@@ -179,7 +184,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
   );
 }
 
-const VIEWS: View[] = ['agenda', 'today', 'routines', 'chores', 'braindump', 'meals', 'week', 'month'];
+const VIEWS: View[] = ['agenda', 'today', 'routines', 'chores', 'braindump', 'meals', 'week', 'month', 'app'];
 
 /** The tab asked for by a home-screen shortcut (?view=…), if any. */
 function startView(): View | undefined {
