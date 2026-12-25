@@ -5,7 +5,7 @@ import { displaySteps } from '../data/display';
 import { PALETTES, TEXT_SIZES, profileOf } from '../data/profile';
 import { SEED_ROUTINE } from '../data/seed';
 import { useStore } from '../data/StoreContext';
-import { listLabel, listTimeFor, routineId } from '../data/timeOfDay';
+import { AFTERNOON_SHOWN_FROM, isAllDay, listLabel, listTimeFor, routineId } from '../data/timeOfDay';
 import type { Person, Routine, TimeOfDay } from '../data/types';
 import { useCompletion } from '../data/useCompletion';
 import { useRoutineSet } from '../data/useRoutineSet';
@@ -27,13 +27,13 @@ export function seedFor(personId: string, tod: TimeOfDay): Routine {
 }
 
 /** One child's current routine on the wall, drawn with that child's sensory profile. */
-export function ChildColumn({ person, day, tod: nowTod, now, hideWhenEmpty = false }: {
+export function ChildColumn({ person, day, tod: nowTod, now, resting = false }: {
   person: Person;
   day: string;
   tod: TimeOfDay;
   now: Date;
-  /** Home screen: no column at all when there is nothing on the list now (e.g. after the morning list ends at 10 am). */
-  hideWhenEmpty?: boolean;
+  /** Home screen between lists (10 am to 4 pm): the column stays, with no steps. Adults' all-day lists never rest. */
+  resting?: boolean;
 }) {
   const store = useStore();
   const profile = profileOf(person);
@@ -48,7 +48,8 @@ export function ChildColumn({ person, day, tod: nowTod, now, hideWhenEmpty = fal
   // School mornings: finishing the list earns the family's message (e.g. the iPad in the car).
   const doneMessage = person.role === 'child' ? schoolDoneMessage(now, tod, school) : undefined;
   const routine = set.routines[seed.id];
-  const steps = forSchoolDay(routine?.steps ?? [], isSchoolDay(now, school));
+  const rests = resting && !isAllDay(person);
+  const steps = rests ? [] : forSchoolDay(routine?.steps ?? [], isSchoolDay(now, school));
   const visible = displaySteps(steps, done, profile.completedBehaviour);
   const allDone = steps.length > 0 && steps.every((s) => done.has(s.id));
 
@@ -87,15 +88,13 @@ export function ChildColumn({ person, day, tod: nowTod, now, hideWhenEmpty = fal
     if (finishes && profile.celebration === 'big') setConfetti(true);
   };
 
-  if (hideWhenEmpty && set.loaded && dayLoaded && steps.length === 0) return null;
-
   return (
     <section className={`child-column celebrate-${profile.celebration} ${profile.animation === 'soft' ? 'motion-soft' : 'motion-none'} ${profile.palette === 'contrast' ? 'child-column--contrast' : ''}`} style={style}
       aria-label={`${person.name}’s ${label.toLowerCase()}`}>
       <header className="child-header">
         <Avatar name={person.name} colour={person.colour} image={person.avatar} size={56} />
         <h2>{person.name}</h2>
-        <span className="child-tod">{label}</span>
+        <span className="child-tod">{rests ? 'Free time' : label}</span>
       </header>
       <div className="column-stats">
         {person.role === 'child' && <RewardBar personId={person.id} onlyAfterChore />}
@@ -108,6 +107,7 @@ export function ChildColumn({ person, day, tod: nowTod, now, hideWhenEmpty = fal
       </div>
       {set.loaded && dayLoaded && (() => {
         // The list's own finish time wins; otherwise, on school mornings, the time to leave for school.
+        if (rests) return null;
         if (routine?.finishBy) return <FinishBy finishBy={routine.finishBy} now={now} stepsLeft={steps.length - doneCount} />;
         const leave = nowTod === 'morning' ? schoolLeaveAt(now, school) : undefined;
         return leave ? <FinishBy finishBy={leave} now={now} stepsLeft={steps.length - doneCount} label="Leave for school at" /> : null;
@@ -121,6 +121,8 @@ export function ChildColumn({ person, day, tod: nowTod, now, hideWhenEmpty = fal
       {confetti && <Confetti colours={[person.colour, '#f2c94c', '#56ccf2', '#f2994a', '#bb6bd9']} onDone={stopConfetti} />}
       {!set.loaded || !dayLoaded ? (
         <p className="hint" aria-live="polite">Loading…</p>
+      ) : rests ? (
+        <p className="hint">Nothing to do until {AFTERNOON_SHOWN_FROM > 12 ? AFTERNOON_SHOWN_FROM - 12 : AFTERNOON_SHOWN_FROM} pm.</p>
       ) : steps.length === 0 ? (
         <p className="hint">{label === 'All day' ? 'Nothing on the list today.' : `Nothing to do this ${label.toLowerCase()}.`}</p>
       ) : (

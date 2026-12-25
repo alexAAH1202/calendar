@@ -1211,8 +1211,3 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 
 .lane-track--add { cursor: pointer; }
 
-/* Home screen: columns with nothing on the list now are left out; with none left, the calendar takes the width. */
-.child-board--auto { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-.child-board--auto:not(:has(.child-column, .hint)) { display: none; }
-.today-layout:not(:has(.child-column, .child-board .hint)) { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 899px) { .child-board--auto { grid-auto-flow: row; } }
