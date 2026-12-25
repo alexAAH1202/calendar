@@ -8,7 +8,8 @@ import type { CalEvent } from './types';
 import { extrasKey } from '../now/upNext';
 import { WhoChips } from './WhoChips';
 
-export type SheetTarget = { kind: 'new'; day: string } | { kind: 'edit'; event: CalEvent };
+/** A new event on a day; from the timeline also a start time ("HH:mm", 1 hour long) and who it is for. */
+export type SheetTarget = { kind: 'new'; day: string; startTime?: string; who?: string[] } | { kind: 'edit'; event: CalEvent };
 
 /** A sheet over the screen to add, change or delete one event. Parent devices only. */
 export function EventSheet({ target, onClose }: { target: SheetTarget; onClose: () => void }) {
@@ -17,12 +18,14 @@ export function EventSheet({ target, onClose }: { target: SheetTarget; onClose: 
   const original = target.kind === 'edit' ? target.event : undefined;
   const ownCal = original ? cal.calendarFor(original) : undefined;
   const canChange = !original || (!!ownCal?.writable && !original.recurring);
-  const [f, setF] = useState<EventFields>(() =>
-    original ? fieldsOf(original) : blankFields(writable.find((c) => c.shared)?.googleId ?? writable[0]?.googleId ?? '', target.kind === 'new' ? target.day : ''),
-  );
+  const [f, setF] = useState<EventFields>(() => {
+    if (original) return fieldsOf(original);
+    const blank = blankFields(writable.find((c) => c.shared)?.googleId ?? writable[0]?.googleId ?? '', target.kind === 'new' ? target.day : '');
+    return target.kind === 'new' && target.startTime ? withStart({ ...blank, endTime: '' }, target.startTime) : blank;
+  });
   const [travel, setTravelMin] = useState<number | null>(original ? cal.travel[extrasKey(original)] ?? null : null);
   // Who it is for: until the sheet's own choice is made, the event follows its calendar's default.
-  const [chosenWho, setChosenWho] = useState<string[] | null>(null);
+  const [chosenWho, setChosenWho] = useState<string[] | null>(target.kind === 'new' && target.who ? target.who : null);
   const defaultWho = (calendarId: string) => {
     const ids = cal.calendars.find((c) => c.googleId === calendarId)?.defaultWho ?? [];
     return ids.filter((id) => cal.lanePeople.some((p) => p.id === id));

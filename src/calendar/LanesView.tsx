@@ -35,6 +35,9 @@ export function LanesView({ now }: { now: Date }) {
   const week = weekDays(weekAnchor);
   const unit = mode === 'days' ? 'day' : 'week';
   const edit = (e: CalEvent) => setSheet({ kind: 'edit', event: e });
+  // Tapping an empty spot on a timeline: a new event at that hour, for that row's person.
+  const canAdd = cal.calendars.some((c) => c.writable);
+  const add = (day: string, startTime: string, who: string[]) => setSheet({ kind: 'new', day, startTime, who });
   // Both days share one time axis.
   const second = addDays(first, 1);
   const timedOn = (d: Date) => eventsOn(cal.events, dayKey(d)).filter((e) => !e.allDay);
@@ -71,8 +74,8 @@ export function LanesView({ now }: { now: Date }) {
             <button type="button" className="pill pill--round" aria-label="Zoom in" disabled={zoom >= MAX_ZOOM} onClick={() => setZoom(clampZoom(zoom * 1.5))}>+</button>
           </div>
           <div className="lane-days" ref={pinchArea} style={{ '--zoom': zoom } as CSSProperties}>
-            <LaneDay day={first} now={now} onEdit={edit} window={shared} />
-            <LaneDay day={second} now={now} onEdit={edit} window={shared} />
+            <LaneDay day={first} now={now} onEdit={edit} onAdd={canAdd ? add : undefined} window={shared} />
+            <LaneDay day={second} now={now} onEdit={edit} onAdd={canAdd ? add : undefined} window={shared} />
           </div>
         </>
       ) : (

@@ -1,7 +1,7 @@
 import { overlayZoomModifier } from '../wall/uiScale';
 import { addDays, format, isSameDay } from 'date-fns';
 import { DndContext, DragOverlay, MouseSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
-import { Fragment, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { DayNote } from '../school/DayNote';
 import { Avatar } from '../components/Avatar';
 import { dayKey } from '../date/dayKey';
@@ -25,9 +25,16 @@ function DragLabel({ id, lane, children }: { id: string; lane: string; children:
   return <>{children({ setNodeRef, props: { ...attributes, ...listeners }, dragging: isDragging })}</>;
 }
 
-function DropTrack({ lane, className, style, children }: { lane: string; className: string; style: CSSProperties; children: ReactNode }) {
+function DropTrack({ lane, className, style, children, onTap }: { lane: string; className: string; style: CSSProperties; children: ReactNode; onTap?: (e: React.MouseEvent<HTMLDivElement>) => void }) {
   const { setNodeRef, isOver } = useDroppable({ id: lane });
-  return <div ref={setNodeRef} className={`${className} ${isOver ? 'is-over' : ''}`} style={style}>{children}</div>;
+  return <div ref={setNodeRef} className={`${className} ${isOver ? 'is-over' : ''} ${onTap ? 'lane-track--add' : ''}`} style={style} onClick={onTap}>{children}</div>;
+}
+
+/** The whole hour at a share (0–1) of the way across a time window, as "HH:mm". */
+export function hourAt(fraction: number, win: TimeWindow): string {
+  const m = win.start + Math.min(1, Math.max(0, fraction)) * (win.end - win.start);
+  const h = Math.min(23, Math.floor(m / 60));
+  return `${String(h).padStart(2, '0')}:00`;
 }
 
 const ROW = 38; // px per stacked row of events
@@ -44,7 +51,14 @@ export function dayTitle(day: Date, now: Date): string {
  * all-day events along the top. Events for several people show in each of their rows; events for nobody
  * in particular sit in the Everyone row, so nothing disappears.
  */
-export function LaneDay({ day, now, onEdit, window: shared }: { day: Date; now: Date; onEdit?: (e: CalEvent) => void; window?: TimeWindow }) {
+export function LaneDay({ day, now, onEdit, onAdd, window: shared }: {
+  day: Date;
+  now: Date;
+  onEdit?: (e: CalEvent) => void;
+  /** Tapping an empty spot in a row: add an event at that hour, for that person (none: everyone). */
+  onAdd?: (day: string, startTime: string, who: string[]) => void;
+  window?: TimeWindow;
+}) {
   const cal = useCalendarData();
   const key = dayKey(day);
   const events = eventsOn(cal.events, key);
@@ -58,8 +72,10 @@ export function LaneDay({ day, now, onEdit, window: shared }: { day: Date; now: 
   const marks = ticks(win);
   const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: HOLD }), useSensor(TouchSensor, { activationConstraint: HOLD }));
   const [dragging, setDragging] = useState<CalEvent | null>(null);
+  const lastDrag = useRef(0);
   const onDragEnd = (ev: DragEndEvent) => {
     setDragging(null);
+    lastDrag.current = Date.now();
     const event = events.find((x) => x.id === ev.active.id);
     const to = ev.over?.id as string | undefined;
     const from = ev.active.data.current?.lane as string | undefined;
@@ -110,7 +126,13 @@ export function LaneDay({ day, now, onEdit, window: shared }: { day: Date; now: 
                   {lane.person ? <Avatar name={lane.person.name} colour={lane.person.colour} image={lane.person.avatar} size={30} /> : <span className="lane-home" aria-hidden="true">🏠</span>}
                   <span>{lane.person?.name ?? 'Everyone'}</span>
                 </div>
-                <DropTrack lane={lane.person?.id ?? EVERYONE_LANE} className="lane-track" style={{ height: rows * ROW + 6 }}>
+                <DropTrack lane={lane.person?.id ?? EVERYONE_LANE} className="lane-track" style={{ height: rows * ROW + 6 }}
+                  onTap={onAdd && ((e) => {
+                    // Only empty space (not an event), and not the click that ends a drag.
+                    if ((e.target as HTMLElement).closest('.lane-label, .lane-bar') || Date.now() - lastDrag.current < 400) return;
+                    const r = e.currentTarget.getBoundingClientRect();
+                    onAdd(key, hourAt((e.clientX - r.left) / r.width, win), lane.person ? [lane.person.id] : []);
+                  })}>
                   {marks.map((m) => <span key={m.label} className="lane-grid" style={{ left: `${m.at}%` }} aria-hidden="true" />)}
                   {showNow && <span className="lane-now" style={{ left: `${((nowMin - win.start) / span) * 100}%` }} aria-hidden="true" />}
                   {placed.map(({ event, row }) => {

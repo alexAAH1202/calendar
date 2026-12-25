@@ -408,6 +408,7 @@ Screens never touch storage directly; they use the hooks in `src/data/`, which t
 
 ## Assigning events faster
 
+- Tap an empty spot in a row to add an event there: it starts at that whole hour (4:20 pm → 4 pm), lasts 1 hour, and is for that row's person (Everyone row: everyone).
 - Pinch the timeline (or use − / +) to stretch it up to 4×, so busy hours spread out.
 - Hold a bar on the timeline (about a quarter of a second) and drag it to another person's row; dropping on Everyone clears it.
 - Order of precedence: the event's own choice, then a rule (Parent → Calendar → Assign automatically, or "Always use this for events titled…" in the event sheet), then a first name in the title, then the calendar's default people, then everyone.

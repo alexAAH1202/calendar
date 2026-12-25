@@ -104,3 +104,14 @@ describe('dragging between rows', () => {
     expect(reassign([], 'everyone', 'a')).toEqual(['a']);
   });
 });
+
+describe('tapping the timeline', () => {
+  it('gives the whole hour under the finger', async () => {
+    const { hourAt } = await import('./LaneDay');
+    const w = { start: 480, end: 1200 }; // 8 am to 8 pm
+    expect(hourAt(0, w)).toBe('08:00');
+    expect(hourAt((16 * 60 - 480) / 720, w)).toBe('16:00');
+    expect(hourAt((16 * 60 + 40 - 480) / 720, w)).toBe('16:00');
+    expect(hourAt(1, w)).toBe('20:00');
+  });
+});
