@@ -9,11 +9,13 @@ interface WeatherState {
   settings: WeatherSettings;
   change: (c: Partial<WeatherSettings>) => void;
   today?: DayWeather;
+  /** A place is chosen but no forecast has arrived yet (or it could not be fetched). */
+  waiting: boolean;
   /** For the children's morning lists today. */
   steps: Step[];
 }
 
-const WeatherContext = createContext<WeatherState>({ settings: DEFAULT_WEATHER, change: () => {}, steps: [] });
+const WeatherContext = createContext<WeatherState>({ settings: DEFAULT_WEATHER, change: () => {}, steps: [], waiting: false });
 export const useWeather = () => useContext(WeatherContext);
 
 const CACHE = 'fwc-weather';
@@ -56,7 +58,7 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
 
   const today = where && forecast ? dayWeather(forecast, dayKey(new Date())) : undefined;
   return (
-    <WeatherContext.Provider value={{ settings, change, today, steps: weatherSteps(today, settings) }}>
+    <WeatherContext.Provider value={{ settings, change, today, waiting: !!where && !today, steps: weatherSteps(today, settings) }}>
       {children}
     </WeatherContext.Provider>
   );

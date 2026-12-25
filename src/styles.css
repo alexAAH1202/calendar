@@ -1235,3 +1235,4 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 .other-app { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
 .other-app-frame { flex: 1 1 auto; width: 100%; min-height: 60vh; border: 0; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
 .other-app-note { margin: 0; font-size: 13px; color: var(--muted); }
+.weather-strip--empty .weather-text { font-size: 15px; font-weight: 600; color: var(--muted); }
