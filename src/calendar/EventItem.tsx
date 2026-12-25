@@ -7,10 +7,12 @@ import { timeLabel } from './dates';
 import type { CalEvent } from './types';
 
 /** One event: calendar colour stripe plus its name in words, so colour is never the only cue. */
-export function EventItem({ event, day, compact = false, onEdit }: {
+export function EventItem({ event, day, compact = false, plain = false, onEdit }: {
   event: CalEvent;
   day: string;
   compact?: boolean;
+  /** Home screen: just the title, time and leave time (no calendar, who, added by or place line). */
+  plain?: boolean;
   /** Parent devices: tapping the event opens it for changes. */
   onEdit?: (e: CalEvent) => void;
 }) {
@@ -30,11 +32,11 @@ export function EventItem({ event, day, compact = false, onEdit }: {
       )}
       <span className="event-text">
         <span className="event-title">{event.title}</span>
-        <span className="event-time">{timeLabel(event, day)}{compact && forNames ? ` · ${forNames}` : ''}</span>
+        <span className="event-time">{timeLabel(event, day)}{compact && !plain && forNames ? ` · ${forNames}` : ''}</span>
         {travel && (
-          <span className="event-leave">🚗 Leave {leaveAt}{compact ? '' : ` · ${travel.label}`}</span>
+          <span className="event-leave">🚗 Leave {leaveAt}{compact || plain ? '' : ` · ${travel.label}`}</span>
         )}
-        {!compact && (
+        {!compact && !plain && (
           <span className="event-meta">
             {c?.label}
             {forNames ? ` · for ${forNames}` : ''}

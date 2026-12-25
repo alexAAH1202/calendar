@@ -22,13 +22,13 @@ export function TodayPanel({ now, selected, onSelect }: { now: Date; selected: D
       <WeekStrip selected={selected} today={now} onSelect={onSelect} withControls={false} />
       <h2>{isToday ? 'Today' : format(selected, 'EEEE d')}<DayNote day={today} holidays /></h2>
       {todays.length ? (
-        <ul className="events">{todays.map((e) => <EventItem key={e.id} event={e} day={today} />)}</ul>
+        <ul className="events">{todays.map((e) => <EventItem key={e.id} event={e} day={today} plain />)}</ul>
       ) : (
         <p className="hint">Nothing on the calendar.</p>
       )}
       <h3>{isToday ? 'Tomorrow' : format(addDays(selected, 1), 'EEEE d')}</h3>
       {tomorrows.length ? (
-        <ul className="events">{tomorrows.map((e) => <EventItem key={e.id} event={e} day={tomorrow} compact />)}</ul>
+        <ul className="events">{tomorrows.map((e) => <EventItem key={e.id} event={e} day={tomorrow} compact plain />)}</ul>
       ) : (
         <p className="hint">Nothing yet.</p>
       )}

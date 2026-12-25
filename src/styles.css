@@ -1087,7 +1087,10 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 .lane-days { display: flex; flex-direction: column; gap: 12px; }
 .lane-day { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 14px 12px; min-width: 0; }
 .lane-scroll { overflow-x: auto; }
-.lane-inner { min-width: 780px; }
+.lane-inner { min-width: calc(780px * var(--zoom, 1)); width: calc(100% * var(--zoom, 1)); }
+.lane-days { touch-action: pan-x pan-y; }
+.lane-zoom { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 0 0 8px; }
+.lane-zoom-text { font-size: 16px; color: var(--muted); min-width: 110px; text-align: center; }
 .lane-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 2px; }
 .lane-head h3 { margin: 0; font-size: 26px; font-weight: 800; }
 .lane-today { color: var(--primary); }

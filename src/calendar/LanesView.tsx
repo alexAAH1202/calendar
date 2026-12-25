@@ -1,5 +1,6 @@
 import { addDays, addWeeks, format } from 'date-fns';
-import { useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
+import { MAX_ZOOM, MIN_ZOOM, clampZoom, usePinchZoom } from './usePinchZoom';
 import { Tabs } from '../components/Tabs';
 import { dayKey } from '../date/dayKey';
 import { bridgeErrorText } from './bridge';
@@ -22,6 +23,10 @@ export function LanesView({ now }: { now: Date }) {
   const [mode, setMode] = useState<Mode>('days');
   const [offset, setOffset] = useState(0);
   const [sheet, setSheet] = useState<SheetTarget | null>(null);
+  // Pinch (or − / +) stretches the timelines so busy hours spread out.
+  const [zoom, setZoom] = useState(1);
+  const pinchArea = useRef<HTMLDivElement>(null);
+  usePinchZoom(pinchArea, zoom, setZoom);
   if (!cal.configured) {
     return <p className="hint">No calendar connected yet. Hold Parent (⚙️ on a phone), then Calendar, to connect one.</p>;
   }
@@ -59,10 +64,17 @@ export function LanesView({ now }: { now: Date }) {
         </p>
       )}
       {mode === 'days' ? (
-        <div className="lane-days">
-          <LaneDay day={first} now={now} onEdit={edit} window={shared} />
-          <LaneDay day={second} now={now} onEdit={edit} window={shared} />
-        </div>
+        <>
+          <div className="lane-zoom" role="group" aria-label="Zoom the timeline">
+            <button type="button" className="pill pill--round" aria-label="Zoom out" disabled={zoom <= MIN_ZOOM} onClick={() => setZoom(clampZoom(zoom / 1.5))}>−</button>
+            <span className="lane-zoom-text">{zoom === 1 ? 'Pinch to zoom' : `${zoom.toFixed(1)}×`}</span>
+            <button type="button" className="pill pill--round" aria-label="Zoom in" disabled={zoom >= MAX_ZOOM} onClick={() => setZoom(clampZoom(zoom * 1.5))}>+</button>
+          </div>
+          <div className="lane-days" ref={pinchArea} style={{ '--zoom': zoom } as CSSProperties}>
+            <LaneDay day={first} now={now} onEdit={edit} window={shared} />
+            <LaneDay day={second} now={now} onEdit={edit} window={shared} />
+          </div>
+        </>
       ) : (
         <>
           <h2 className="week-strip-month">{format(week[0], 'd MMM')} – {format(week[6], 'd MMM')}</h2>

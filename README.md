@@ -408,6 +408,7 @@ Screens never touch storage directly; they use the hooks in `src/data/`, which t
 
 ## Assigning events faster
 
+- Pinch the timeline (or use − / +) to stretch it up to 4×, so busy hours spread out.
 - Hold a bar on the timeline (about a quarter of a second) and drag it to another person's row; dropping on Everyone clears it.
 - Order of precedence: the event's own choice, then a rule (Parent → Calendar → Assign automatically, or "Always use this for events titled…" in the event sheet), then a first name in the title, then the calendar's default people, then everyone.
 
