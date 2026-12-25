@@ -18,9 +18,9 @@ const KEY = 'fwc:screenSize';
 const LAYOUT_KEY = 'fwc:layout';
 /** Screens at least this wide (CSS px) count as big. */
 export const BIG_SCREEN = 1700;
-export const AUTO_BIG = 0.75;
-/** The width the wall layout is drawn at on a big touch screen; the browser scales it to fit. */
-export const WALL_WIDTH = 1920;
+export const AUTO_BIG = 0.6;
+/** Automatic size for the wall layout on a touch screen: 60% (chosen for the family's 22" screen). */
+export const AUTO_WALL = 0.6;
 /** A screen whose short side is narrower than this (CSS px) is a phone. */
 export const PHONE_SHORT_SIDE = 460;
 
@@ -74,13 +74,11 @@ export function zoomFor(choice: ScreenSize, width: number): number {
 
 /**
  * Touch screens: the page width to lay out at (the browser scales it to fill the screen), or undefined
- * for the device's own width. Automatic draws the wall at least 1920 wide in landscape, so a big screen
- * with dense pixels gets the side-by-side layout with smaller text.
+ * for the device's own width. Automatic draws the wall at 60% (phones at their own size).
  */
 export function pageWidthFor(choice: ScreenSize, phone: boolean, sides: { short: number; long: number; landscape: boolean }): number | undefined {
   const base = sides.landscape ? sides.long : sides.short;
-  if (choice === 'auto') return !phone && sides.landscape && base < WALL_WIDTH ? WALL_WIDTH : undefined;
-  const s = Number(choice);
+  const s = choice === 'auto' ? (phone ? 1 : AUTO_WALL) : Number(choice);
   return s === 1 ? undefined : Math.round(base / s);
 }
 

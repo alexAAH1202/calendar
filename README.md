@@ -426,6 +426,6 @@ After a deploy, reload the app twice (service worker).
 Parent → Wall → Screen size and Layout, kept on each device.
 
 - **Layout:** Automatic gives the phone Day list when the screen's short side is under 460 CSS px, otherwise the wall (calendar and lists side by side). Wall or Phone can be chosen by hand (reloads the app). The panel shows the screen's numbers.
-- **Touch screens (Android):** the page width is set in the viewport, and the browser scales it to fill the screen. Automatic lays the wall out 1920 wide in landscape, so a big screen with dense pixels shows everything with smaller text. A percentage lays out at the screen's own width divided by it (50% = twice as wide, half the text size).
-- **Desktop browsers:** CSS zoom instead (Automatic: 75% on screens 1700 px wide or more). Full-height layouts divide by `--ui-zoom`, and drag positions are corrected (`zoomModifier`, `overlayZoomModifier` in `src/wall/uiScale.ts`).
+- **Touch screens (Android):** the page width is set in the viewport, and the browser scales it to fill the screen. Automatic draws the wall at 60% (the size chosen for the family's 22" screen); phones stay at 100%. A percentage lays out at the screen's own width divided by it (50% = twice as wide, half the text size).
+- **Desktop browsers:** CSS zoom instead (Automatic: 60% on screens 1700 px wide or more). Full-height layouts divide by `--ui-zoom`, and drag positions are corrected (`zoomModifier`, `overlayZoomModifier` in `src/wall/uiScale.ts`).
 - On big screens the settings panels lay their options out in columns.
