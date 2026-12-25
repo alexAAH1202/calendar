@@ -58,3 +58,14 @@ export function toNewEvent(f: EventFields): NewEvent | string {
   if (end <= start) end = addDays(new Date(end), 1).getTime(); // ends after midnight
   return { calendarId: f.calendarId, title, location: f.location.trim(), allDay: false, start, end };
 }
+
+const mins = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+/** A new start time keeps the event's length (1 hour unless changed), so the end moves with it. Stops at 23:59. */
+export function withStart(f: EventFields, startTime: string): EventFields {
+  if (!startTime) return { ...f, startTime };
+  const length = mins(f.endTime) - mins(f.startTime);
+  const end = Math.min(mins(startTime) + (length > 0 ? length : 60), 23 * 60 + 59);
+  return { ...f, startTime, endTime: hhmm(end) };
+}

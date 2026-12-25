@@ -1202,3 +1202,9 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
   .screen--edit .panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 0 40px; align-items: start; }
   .screen--edit .panel > :is(h2, h3, .tabs, .panel-text, .notice, .hint, ul, ol, form, .edit-list, .steps, .sheet-actions) { grid-column: 1 / -1; }
 }
+
+/* Home calendar: tap an empty part of a day to add an event on it. */
+.panel-day { display: flex; flex-direction: column; gap: 12px; }
+.panel-day--add { cursor: pointer; }
+.panel-day--grow { flex: 1 0 auto; }
+.panel-add { display: block; width: 100%; margin: 6px 0 10px; padding: 8px 12px; border: 2px dashed var(--line); border-radius: 14px; background: transparent; font: inherit; font-size: 16px; font-weight: 700; color: var(--muted); text-align: left; cursor: pointer; }

@@ -39,3 +39,19 @@ describe('fieldsOf and blankFields', () => {
     expect(blankFields('c', '2026-11-12', new Date(2026, 10, 9, 8, 20))).toMatchObject({ date: '2026-11-12', startTime: '09:00', endTime: '10:00' });
   });
 });
+
+describe('changing the start time', () => {
+  const f = { calendarId: 'c', title: '', location: '', date: '2026-12-28', lastDate: '2026-12-28', allDay: false, startTime: '10:00', endTime: '11:00' };
+  it('keeps the 1-hour length', async () => {
+    const { withStart } = await import('./eventForm');
+    expect(withStart(f, '14:30').endTime).toBe('15:30');
+  });
+  it('keeps a length that was changed', async () => {
+    const { withStart } = await import('./eventForm');
+    expect(withStart({ ...f, endTime: '12:30' }, '09:00').endTime).toBe('11:30');
+  });
+  it('stops at the end of the day', async () => {
+    const { withStart } = await import('./eventForm');
+    expect(withStart(f, '23:30').endTime).toBe('23:59');
+  });
+});

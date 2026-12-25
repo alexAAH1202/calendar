@@ -3,7 +3,7 @@ import { ConfirmButton } from '../components/ConfirmButton';
 import { BridgeError, bridgeErrorText } from './bridge';
 import { useCalendarData } from './CalendarContext';
 import { timeLabel } from './dates';
-import { blankFields, fieldsOf, toNewEvent, type EventFields } from './eventForm';
+import { blankFields, fieldsOf, toNewEvent, type EventFields, withStart } from './eventForm';
 import type { CalEvent } from './types';
 import { extrasKey } from '../now/upNext';
 import { WhoChips } from './WhoChips';
@@ -111,7 +111,7 @@ export function EventSheet({ target, onClose }: { target: SheetTarget; onClose: 
                 </label>
               ) : (
                 <>
-                  <label className="inline-field">From<input id="ev-start" type="time" value={f.startTime} onChange={(e) => set('startTime', e.target.value)} /></label>
+                  <label className="inline-field">From<input id="ev-start" type="time" value={f.startTime} onChange={(e) => { const v = e.target.value; setF((x) => withStart(x, v)); }} /></label>
                   <label className="inline-field">To<input id="ev-end" type="time" value={f.endTime} onChange={(e) => set('endTime', e.target.value)} /></label>
                 </>
               )}
