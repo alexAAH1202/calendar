@@ -14,7 +14,15 @@ export function useOtherApp() {
   return { ...s, on, name: s.value.name.trim() || 'Life' };
 }
 
-/** The other app inside the wall, with a way to open it full screen if it will not show here. */
+/**
+ * Opens the other app on its own (a Chrome tab over the wall app), where its Google sign-in works and is remembered.
+ * Back, or closing that tab, returns to the calendar, which keeps running underneath.
+ */
+export function openOtherApp(url: string) {
+  window.open(url, '_blank', 'noopener');
+}
+
+/** The other app inside the wall (only for apps without a sign-in; not used from the menu now), with a way to open it full screen if it will not show here. */
 export function OtherAppView() {
   const app = useOtherApp();
   if (!app.on) return <p className="hint">Add the other app’s link in Parent → Wall.</p>;
@@ -37,7 +45,7 @@ export function OtherAppSetup() {
   return (
     <section className="panel" aria-label="Other app">
       <h3>Another app on the wall</h3>
-      <p className="panel-text">Adds a tab to the wall’s top menu that opens another family app (an https link) inside the calendar.</p>
+      <p className="panel-text">Adds a tab to the wall’s top menu that opens another family app (an https link) on its own, so its Google sign-in works. Back, or closing it, returns to the calendar.</p>
       <div className="editor-row editor-row--start">
         <label className="inline-field">Tab name<input id="other-app-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Life" /></label>
         <label className="inline-field" style={{ flex: '1 1 420px' }}>Link<input id="other-app-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" /></label>

@@ -21,7 +21,7 @@ import { DayAgenda } from './DayAgenda';
 import { RoutinesBoard } from './RoutinesBoard';
 import { WhoPicker } from '../components/WhoPicker';
 import { SetupScreen } from './SetupScreen';
-import { OtherAppView, useOtherApp } from '../wall/OtherApp';
+import { OtherAppView, openOtherApp, useOtherApp } from '../wall/OtherApp';
 import { WeatherStrip } from '../weather/WeatherStrip';
 import { DinnerTonight } from '../meals/DinnerTonight';
 import { MealsView } from '../meals/MealsView';
@@ -116,7 +116,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
     <main className={`screen ${childView ? 'screen--child' : ''} screen--wide ${view === 'today' || view === 'app' || (view === 'routines' && !isPhone) ? 'screen--fit' : ''}`}>
       <header className="screen-header">
         {dateLine}
-        <Tabs<View> label="View" value={view} onChange={setView} withIcons
+        <Tabs<View> label="View" value={view} onChange={(v) => (v === 'app' ? openOtherApp(otherApp.value.url) : setView(v))} withIcons
           options={[
             isPhone ? { value: 'agenda', label: 'Day', icon: '📋' } : { value: 'today', label: 'Today', icon: '☀️' },
             { value: 'routines', label: 'Routines', icon: '✅' },
