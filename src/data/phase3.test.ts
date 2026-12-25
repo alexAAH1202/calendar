@@ -19,11 +19,11 @@ describe('displaySteps', () => {
 });
 
 describe('time of day', () => {
-  it('switches at noon and 5 pm local time', () => {
+  it('switches at noon and 6 pm local time', () => {
     expect(timeOfDayAt(new Date(2026, 10, 5, 11, 59))).toBe('morning');
     expect(timeOfDayAt(new Date(2026, 10, 5, 12, 0))).toBe('afternoon');
-    expect(timeOfDayAt(new Date(2026, 10, 5, 16, 59))).toBe('afternoon');
-    expect(timeOfDayAt(new Date(2026, 10, 5, 17, 0))).toBe('evening');
+    expect(timeOfDayAt(new Date(2026, 10, 5, 17, 59))).toBe('afternoon');
+    expect(timeOfDayAt(new Date(2026, 10, 5, 18, 0))).toBe('evening');
     expect(timeOfDayAt(new Date(2026, 10, 5, 0, 30))).toBe('morning');
   });
   it('keeps the existing routine id for the first child', () => {

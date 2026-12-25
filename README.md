@@ -98,7 +98,7 @@ A 🍽 Meals tab with the family's own planner, now shared by every device (Fire
 ## Executive-function helpers
 
 - **Travel time:** any timed event can have a travel time (kept in `eventExtras/{eventId}`, our data, not Google's, so it works on repeating events and read-only calendars too). There is no countdown: an event with travel just says "🚗 Leave 3:40 pm · 20 min drive" (Google Maps is asked about the next event today with a place).
-- **Quiet once a time passes:** a finish-by or leave-for-school countdown disappears when its time is up (no "has passed"). The morning list ends at 10 am at the latest (on school days an hour after the leave time, if that is earlier). The home screen then shows no lists until 4 pm, when the afternoon lists appear (evening lists from 5 pm). A person whose list is empty has no column, and the calendar takes the width.
+- **Quiet once a time passes:** a finish-by or leave-for-school countdown disappears when its time is up (no "has passed"). The morning list ends at 10 am at the latest (on school days an hour after the leave time, if that is earlier). The home screen then shows no lists until 4 pm, when the afternoon lists appear (evening lists from 6 pm). A person whose list is empty has no column, and the calendar takes the width.
 - **Stars on Today** show only once that child has done a chore today (the Chores tab always shows them).
 - **Finish by:** each routine list can have a finish time (Routines tab). Each child's column shows
   "Finish by 8:20 · 12 min left · 3 steps to go", stronger at 15 and 5 minutes, calm once passed.
@@ -279,7 +279,7 @@ and stays there after reloading both.
 ## Phase 3: what is built
 
 - **Several children.** The wall shows one column per child with the routine for the current time of day:
-  morning until 12:00, afternoon until 17:00, then evening (`src/data/timeOfDay.ts`).
+  morning until 12:00, afternoon until 18:00, then evening (`src/data/timeOfDay.ts`).
 - **Parent mode** (hold Parent): pick a child, pick Morning / Afternoon / Evening, edit that list. "+ Add child".
   "⋯" on a step offers **Move to** another time of day and **Delete** (needs a second tap). One **Undo** covers the
   last 10 changes across all three lists of that child, including moves between them.
@@ -362,7 +362,7 @@ Screens never touch storage directly; they use the hooks in `src/data/`, which t
 - The soft chime has not been listened to on the tablet's speaker, and the brightness setting only dims that
   child's column (the screen backlight is not changed).
 - Three or more children side by side on the 15.6" screen (two are tested).
-- Changing the morning / afternoon / evening times: fixed at 12:00 and 17:00 for now.
+- Changing the morning / afternoon / evening times: fixed at 12:00 and 18:00 for now.
 - Moving a step between times of day is by the "⋯" menu, not by dragging between lists (that comes with the
   brain dump in Phase 5).
 - A routine left on screen exactly as the time of day changes (for example at 12:00) switches to the next list

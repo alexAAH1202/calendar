@@ -7,7 +7,7 @@ export const TIME_LABELS: Record<TimeOfDay, string> = {
 };
 
 /** Hours (local) at which the afternoon and evening routines take over. */
-export const DEFAULT_BOUNDS = { afternoon: 12, evening: 17 };
+export const DEFAULT_BOUNDS = { afternoon: 12, evening: 18 };
 
 /** The home screen shows the afternoon lists from 4 pm (between the morning list and then, no list). */
 export const AFTERNOON_SHOWN_FROM = 16;
