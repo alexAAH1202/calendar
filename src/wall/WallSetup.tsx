@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../data/StoreContext';
-import { SCREEN_SIZES, readScreenSize, setScreenSize, type ScreenSize } from './uiScale';
+import { LAYOUTS, SCREEN_SIZES, isPhoneLayout, readLayout, readScreenSize, screenSides, setLayout, setScreenSize, type Layout, type ScreenSize } from './uiScale';
 import { Tabs } from '../components/Tabs';
 import { reloadApp } from './pwa';
 import { useUpdateReady } from './useUpdateReady';
@@ -20,6 +20,11 @@ export function WallSetup({ wakeLockHeld }: { wakeLockHeld?: boolean }) {
       <h3>Screen size</h3>
       <p className="panel-text">How big everything is drawn on this screen (each tablet or phone keeps its own). Automatic makes big screens smaller so everything fits without scrolling.</p>
       <Tabs<ScreenSize> label="Screen size" value={size} onChange={(v) => { setSize(v); setScreenSize(v); }} options={SCREEN_SIZES} />
+      <p className="panel-text">Layout: the calendar and lists side by side (wall), or the phone’s Day list. Changing it reloads the app.</p>
+      <Tabs<Layout> label="Layout" value={readLayout()} onChange={setLayout} options={LAYOUTS} />
+      <p className="panel-text">
+        This screen: {screenSides().long} × {screenSides().short} at {window.devicePixelRatio}× pixels, drawn {window.innerWidth} wide · {isPhoneLayout() ? 'phone' : 'wall'} layout.
+      </p>
     </section>
     <section className="panel" aria-label="School mornings">
       <h3>School mornings</h3>

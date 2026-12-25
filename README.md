@@ -421,6 +421,11 @@ Screens never touch storage directly; they use the hooks in `src/data/`, which t
 
 After a deploy, reload the app twice (service worker).
 
-## Screen size (big screens)
+## Screen size and layout (big screens)
 
-Parent → Wall → Screen size draws everything smaller or bigger on that device only (kept on the device). Automatic draws screens 1700 px wide or more (a 22" screen) at 75%, and leaves tablets and phones at full size. It uses CSS zoom on the page; full-height layouts divide by `--ui-zoom`, and drag positions are corrected (`zoomModifier`, `overlayZoomModifier` in `src/wall/uiScale.ts`). On big screens the settings panels lay their options out in columns.
+Parent → Wall → Screen size and Layout, kept on each device.
+
+- **Layout:** Automatic gives the phone Day list when the screen's short side is under 460 CSS px, otherwise the wall (calendar and lists side by side). Wall or Phone can be chosen by hand (reloads the app). The panel shows the screen's numbers.
+- **Touch screens (Android):** the page width is set in the viewport, and the browser scales it to fill the screen. Automatic lays the wall out 1920 wide in landscape, so a big screen with dense pixels shows everything with smaller text. A percentage lays out at the screen's own width divided by it (50% = twice as wide, half the text size).
+- **Desktop browsers:** CSS zoom instead (Automatic: 75% on screens 1700 px wide or more). Full-height layouts divide by `--ui-zoom`, and drag positions are corrected (`zoomModifier`, `overlayZoomModifier` in `src/wall/uiScale.ts`).
+- On big screens the settings panels lay their options out in columns.

@@ -1,3 +1,4 @@
+import { isPhoneLayout } from './wall/uiScale';
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { CalendarProvider } from './calendar/CalendarContext';
 import { LeaveProvider } from './now/LeaveContext';
@@ -17,8 +18,8 @@ import { FamilySetupScreen } from './screens/FamilySetupScreen';
 import { WallScreen } from './screens/WallScreen';
 import { SignInScreen } from './screens/SignInScreen';
 
-/** Phones open straight into edit mode; the wall tablet opens in child mode. */
-const isPhone = window.matchMedia('(max-width: 899px)').matches;
+/** Phones get the Day list; the wall gets the side-by-side layout (Parent → Wall → Layout can choose). */
+const isPhone = () => isPhoneLayout();
 
 export function App() {
   const config = firebaseConfig();
@@ -37,7 +38,7 @@ function Routine({ store, parentTools, family = LOCAL_FAMILY }: { store: FamilyS
       <FamilyInfoContext.Provider value={family}>
         <CalendarProvider>
           <LeaveProvider>
-            <WallScreen isPhone={isPhone} parentTools={parentTools} />
+            <WallScreen isPhone={isPhone()} parentTools={parentTools} />
           </LeaveProvider>
         </CalendarProvider>
       </FamilyInfoContext.Provider>
