@@ -24,6 +24,7 @@ export function EventSheet({ target, onClose }: { target: SheetTarget; onClose: 
     return target.kind === 'new' && target.startTime ? withStart({ ...blank, endTime: '' }, target.startTime) : blank;
   });
   const [travel, setTravelMin] = useState<number | null>(original ? cal.travel[extrasKey(original)] ?? null : null);
+  const [bring, setBringText] = useState(original ? cal.bring[extrasKey(original)] ?? '' : '');
   // Who it is for: until the sheet's own choice is made, the event follows its calendar's default.
   const [chosenWho, setChosenWho] = useState<string[] | null>(target.kind === 'new' && target.who ? target.who : null);
   const defaultWho = (calendarId: string) => {
@@ -62,6 +63,7 @@ export function EventSheet({ target, onClose }: { target: SheetTarget; onClose: 
     void run(async () => {
       const saved = original ? await cal.update(original, ev) : await cal.create(ev);
       if (!f.allDay) cal.setTravel(saved, travel);
+      if (bring.trim() || (original && cal.bring[extrasKey(original)])) cal.setBring(saved, bring);
       // Kept for the event itself (and carried over if it moved to another calendar and got a new id).
       const moved = !!original && original.eventId !== saved.eventId;
       if (chosenWho !== null || (moved && original && cal.hasOwnWho(original))) cal.setWho(saved, shownWho);
@@ -87,6 +89,7 @@ export function EventSheet({ target, onClose }: { target: SheetTarget; onClose: 
               <TravelField value={travel} onChange={(m) => { setTravelMin(m); cal.setTravel(original, m); }}
                 note={original.recurring ? 'Kept for every time this event repeats.' : undefined} />
             )}
+            <BringField value={bring} onChange={setBringText} onSave={(t) => cal.setBring(original, t)} repeats={original.recurring} />
             <p className="notice notice--info">
               {original.recurring
                 ? bridgeErrorText('recurring')
@@ -129,6 +132,7 @@ export function EventSheet({ target, onClose }: { target: SheetTarget; onClose: 
               </button>
             )}
             {!f.allDay && <TravelField value={travel} onChange={setTravelMin} />}
+            <BringField value={bring} onChange={setBringText} repeats={original?.recurring} />
             <div className="sheet-actions">
               <button type="submit" className="btn btn--primary" disabled={busy || !f.title.trim()}>
                 {busy ? 'Saving…' : original ? 'Save changes' : 'Add to calendar'}
@@ -159,5 +163,20 @@ function TravelField({ value, onChange, note }: { value: number | null; onChange
       </select>
       {note && <span className="step-meta">{note}</span>}
     </label>
+  );
+}
+
+/** "Bring: togs, towel, goggles": adds "Pack for …" to the evening lists the night before and "Take for …" that morning. */
+function BringField({ value, onChange, onSave, repeats }: { value: string; onChange: (v: string) => void; onSave?: (v: string) => void; repeats?: boolean }) {
+  return (
+    <>
+      <label htmlFor="ev-bring">What to bring (optional, separated by commas)</label>
+      <input id="ev-bring" value={value} onChange={(e) => onChange(e.target.value)} onBlur={(e) => onSave?.(e.target.value)}
+        placeholder="Togs, towel, goggles" />
+      <span className="sheet-note">
+        The night before, “Pack for …” goes on the evening list of the people it is for; that morning, “Take for …”.
+        {repeats ? ' Kept for every time this event repeats.' : ''}
+      </span>
+    </>
   );
 }

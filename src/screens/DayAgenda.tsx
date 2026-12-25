@@ -23,7 +23,7 @@ import { useSettingsDoc } from '../now/useSettingsDoc';
 import { TodaysThree } from '../lists/TodaysThree';
 import { DinnerTonight } from '../meals/DinnerTonight';
 import { WeatherStrip } from '../weather/WeatherStrip';
-import { useWeather } from '../weather/WeatherContext';
+import { useExtrasFor } from '../now/useListExtras';
 
 interface AgendaItem {
   key: string;
@@ -60,15 +60,15 @@ export function DayAgenda({ children, routinePeople, now }: { children: Person[]
   const chores = useDocs<{ items?: Chore[] }>(store, people.map((p) => ['chores', p.id]));
 
   const school = useSettingsDoc<SchoolSettings>(store, 'school', DEFAULT_SCHOOL).value;
-  const weather = useWeather();
+  const extrasFor = useExtrasFor();
   const items: AgendaItem[] = [];
   if (isToday) {
     for (const tod of TIMES_OF_DAY) {
       // Adults' all-day lists are their morning routine; their other times are not used.
       const lists = listers.map((c) => (isAllDay(c) && tod !== 'morning' ? [] : [
         ...forSchoolDay(routines.routines[routineId(c.id, tod)]?.steps ?? [], isSchoolDay(new Date(), school)),
-        // Hat, water bottle, sunscreen or raincoat, from today's weather.
-        ...(c.role === 'child' && tod === 'morning' ? weather.steps : []),
+        // Weather and packing steps.
+        ...extrasFor(c, tod, now),
       ]));
       const longest = Math.max(0, ...lists.map((l) => l.length));
       for (let i = 0; i < longest; i++) {

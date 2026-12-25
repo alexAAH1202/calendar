@@ -442,3 +442,8 @@ On Today, tap an empty part of the calendar panel (today's or tomorrow's section
 ## Weather
 
 Parent → Wall → Weather: search for the suburb and pick it (Open-Meteo, free, no key; `settings/weather`). Today (and the phone's Day list) shows one line for the whole day, kept until midnight: now, the day's top, **tonight's low** (7 pm–6 am, for short or long pyjamas) and the chance of rain (7 am–9 pm). The children's morning lists get **Hat, Water bottle, Sunscreen** when the top reaches the hot-day temperature (25° by default) and **Raincoat** when the chance of rain reaches 50%; both are set in the same panel, and the steps can be turned off. The forecast is fetched every 30 minutes and kept in the browser for when the Wi-Fi drops.
+
+## Now on Today, and packing for events
+
+- On Today, events that have finished disappear. The event on now gets a stronger edge and a "Now" label, and a thin red "Now · 10:30 am" line sits above what is still to come. All-day events stay.
+- An event can have **What to bring** ("togs, towel, goggles"; kept in `eventExtras`, so a repeating event keeps it every week). The night before, "🎒 Pack for Swimming: togs, towel, goggles" goes on the evening list of the children it is for (everyone when it is not assigned); that morning, "Take for Swimming: …" goes on their morning list. Adults with an all-day list get both.

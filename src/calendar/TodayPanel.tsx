@@ -1,6 +1,6 @@
 import { DayNote } from '../school/DayNote';
 import { addDays, format, isSameDay } from 'date-fns';
-import { useState, type MouseEvent } from 'react';
+import { Fragment, useState, type MouseEvent } from 'react';
 import { EventSheet, type SheetTarget } from './EventSheet';
 import type { CalEvent } from './types';
 import { WeekStrip } from '../components/WeekStrip';
@@ -25,7 +25,12 @@ export function TodayPanel({ now, selected, onSelect }: { now: Date; selected: D
   const today = dayKey(selected);
   const tomorrow = dayKey(addDays(selected, 1));
   const isToday = isSameDay(selected, now);
-  const todays = eventsOn(cal.events, today);
+  // Today: finished events go; what is on now is marked, then a "Now" line before what is still to come.
+  const all = eventsOn(cal.events, today);
+  const t = now.getTime();
+  const todays = isToday ? all.filter((e) => e.allDay || (e.end ?? 0) > t) : all;
+  const isNow = (e: CalEvent) => isToday && !e.allDay && (e.start ?? 0) <= t && (e.end ?? 0) > t;
+  const firstLater = isToday ? todays.findIndex((e) => !e.allDay && (e.start ?? 0) > t) : -1;
   const tomorrows = eventsOn(cal.events, tomorrow);
 
   return (
@@ -34,9 +39,16 @@ export function TodayPanel({ now, selected, onSelect }: { now: Date; selected: D
       <div className={`panel-day ${canAdd ? 'panel-day--add' : ''}`} onClick={addOn(today)}>
         <h2>{isToday ? 'Today' : format(selected, 'EEEE d')}<DayNote day={today} holidays /></h2>
         {todays.length ? (
-          <ul className="events">{todays.map((e) => <EventItem key={e.id} event={e} day={today} plain onEdit={open} />)}</ul>
+          <ul className="events">
+            {todays.map((e, i) => (
+              <Fragment key={e.id}>
+                {i === firstLater && <li className="now-line" aria-label={`Now, ${format(now, 'h:mm a')}`}><span>Now · {format(now, 'h:mm a').toLowerCase()}</span></li>}
+                <EventItem event={e} day={today} plain onEdit={open} current={isNow(e)} />
+              </Fragment>
+            ))}
+          </ul>
         ) : (
-          <p className="hint">Nothing on the calendar.</p>
+          <p className="hint">{isToday && all.length ? 'Nothing else today.' : 'Nothing on the calendar.'}</p>
         )}
         {canAdd && <button type="button" className="panel-add" onClick={() => setSheet({ kind: 'new', day: today })}>+ Add an event</button>}
       </div>

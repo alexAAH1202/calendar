@@ -33,6 +33,7 @@ export function useCalendar(store: FamilyStore, parents: { id: string; name: str
   const [parentNames, setParentNames] = useState<Record<string, string>>({});
   const [travel, setTravel] = useState<TravelMinutes>({});
   const [who, setWho] = useState<WhoMap>({});
+  const [bring, setBring] = useState<Record<string, string>>({});
   const [rules, setRules] = useState<WhoRule[]>([]);
   const [people, setPeople] = useState<Person[]>([]);
   const cached = useRef(readCache());
@@ -58,7 +59,8 @@ export function useCalendar(store: FamilyStore, parents: { id: string; name: str
   );
   useEffect(
     () =>
-      store.watchCollection<{ travelMinutes?: number | null; who?: string[] }>(['eventExtras'], (docs) => {
+      store.watchCollection<{ travelMinutes?: number | null; who?: string[]; bring?: string }>(['eventExtras'], (docs) => {
+        setBring(Object.fromEntries(docs.filter((d) => typeof d.bring === 'string' && d.bring.trim()).map((d) => [d.id, d.bring as string])));
         setTravel(Object.fromEntries(docs.filter((d) => typeof d.travelMinutes === 'number').map((d) => [d.id, d.travelMinutes as number])));
         setWho(Object.fromEntries(docs.filter((d) => Array.isArray(d.who)).map((d) => [d.id, d.who as string[]])));
       }),
@@ -183,6 +185,9 @@ export function useCalendar(store: FamilyStore, parents: { id: string; name: str
     /** True when the event has its own choice (otherwise it follows its calendar's default). */
     hasOwnWho: (e: CalEvent) => who[extrasKey(e)] !== undefined,
     setWho: (e: CalEvent, ids: string[]) => void store.putDoc(['eventExtras', extrasKey(e)], { who: ids }, true),
+    /** What to bring, by extrasKey ("togs, towel, goggles"): packing steps the night before and that morning. */
+    bring,
+    setBring: (e: CalEvent, text: string) => void store.putDoc(['eventExtras', extrasKey(e)], { bring: text.trim() }, true),
     /** Travel minutes set by hand for events (our own data, not Google's), by extrasKey; 0 means no travel. */
     travel,
     /** A number sets the travel time by hand (0: no travel); null goes back to automatic (Google Maps). */
