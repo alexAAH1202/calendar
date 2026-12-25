@@ -158,14 +158,14 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
           {listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
           <div className="today-layout">
             <TodayPanel now={now} selected={panelDay ?? now} onSelect={setPanelDay} />
-            <ChildBoard children={shownKids} day={day} tod={tod} now={now} />
+            <ChildBoard children={shownKids} day={day} tod={tod} now={now} hideEmpty />
           </div>
         </>
       ) : (
         <>
           <DinnerTonight now={now} />
           {listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
-          <ChildBoard children={shownKids} day={day} tod={tod} now={now} />
+          <ChildBoard children={shownKids} day={day} tod={tod} now={now} hideEmpty />
         </>
       )}
     </main>

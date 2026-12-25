@@ -98,7 +98,7 @@ A 🍽 Meals tab with the family's own planner, now shared by every device (Fire
 ## Executive-function helpers
 
 - **Travel time:** any timed event can have a travel time (kept in `eventExtras/{eventId}`, our data, not Google's, so it works on repeating events and read-only calendars too). There is no countdown: an event with travel just says "🚗 Leave 3:40 pm · 20 min drive" (Google Maps is asked about the next event today with a place).
-- **Quiet once a time passes:** a finish-by or leave-for-school countdown disappears when its time is up (no "has passed"). On school days the morning list gives way to the afternoon list an hour after the leave time.
+- **Quiet once a time passes:** a finish-by or leave-for-school countdown disappears when its time is up (no "has passed"). The morning list ends at 10 am at the latest (on school days an hour after the leave time, if that is earlier). On the home screen a person whose list is then empty has no column, and the calendar takes the width.
 - **Stars on Today** show only once that child has done a chore today (the Chores tab always shows them).
 - **Finish by:** each routine list can have a finish time (Routines tab). Each child's column shows
   "Finish by 8:20 · 12 min left · 3 steps to go", stronger at 15 and 5 minutes, calm once passed.

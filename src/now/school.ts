@@ -34,11 +34,15 @@ export function forSchoolDay<T extends { when?: 'school' | 'off' }>(items: T[], 
   return items.filter((i) => !i.when || (i.when === 'school') === schoolDay);
 }
 
-/** On school days the morning list goes away an hour after leaving for school ("HH:mm"), else undefined. */
-export function morningEndsAt(now: Date, s: SchoolSettings): string | undefined {
+/** The morning list goes away at 10 am at the latest. */
+export const MORNING_LAST = '10:00';
+
+/** When the morning list goes away ("HH:mm"): an hour after leaving on school days, and never after 10 am. */
+export function morningEndsAt(now: Date, s: SchoolSettings): string {
   const leave = schoolLeaveAt(now, s);
-  if (!leave) return undefined;
+  if (!leave) return MORNING_LAST;
   const [h, m] = leave.split(':').map(Number);
   const t = h * 60 + m + 60;
-  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+  const afterSchool = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+  return afterSchool < MORNING_LAST ? afterSchool : MORNING_LAST;
 }

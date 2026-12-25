@@ -27,7 +27,14 @@ export function seedFor(personId: string, tod: TimeOfDay): Routine {
 }
 
 /** One child's current routine on the wall, drawn with that child's sensory profile. */
-export function ChildColumn({ person, day, tod, now }: { person: Person; day: string; tod: TimeOfDay; now: Date }) {
+export function ChildColumn({ person, day, tod, now, hideWhenEmpty = false }: {
+  person: Person;
+  day: string;
+  tod: TimeOfDay;
+  now: Date;
+  /** Home screen: no column at all when there is nothing on the list now (e.g. after the morning list ends at 10 am). */
+  hideWhenEmpty?: boolean;
+}) {
   const store = useStore();
   const profile = profileOf(person);
   const seed = seedFor(person.id, tod);
@@ -76,6 +83,8 @@ export function ChildColumn({ person, day, tod, now }: { person: Person; day: st
     setCheer({ key: n, text: finishes ? doneMessage ?? `All done, ${person.name}!` : cheerFor(n), stars, stepId });
     if (finishes && profile.celebration === 'big') setConfetti(true);
   };
+
+  if (hideWhenEmpty && set.loaded && dayLoaded && steps.length === 0) return null;
 
   return (
     <section className={`child-column celebrate-${profile.celebration} ${profile.animation === 'soft' ? 'motion-soft' : 'motion-none'} ${profile.palette === 'contrast' ? 'child-column--contrast' : ''}`} style={style}

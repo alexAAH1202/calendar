@@ -14,10 +14,15 @@ describe('morning list ends after school drop-off', () => {
     const later = at('2026-12-07', 9, 50);
     expect(timeOfDayAt(later, undefined, morningEndsAt(later, DEFAULT_SCHOOL))).toBe('afternoon');
   });
-  it('stays morning until noon with no school', () => {
-    const sat = at('2026-12-12', 10, 30);
-    expect(morningEndsAt(sat, DEFAULT_SCHOOL)).toBeUndefined();
-    expect(timeOfDayAt(sat, undefined, morningEndsAt(sat, DEFAULT_SCHOOL))).toBe('morning');
+  it('ends at 10 am on days with no school', () => {
+    const early = at('2026-12-12', 9, 30);
+    expect(morningEndsAt(early, DEFAULT_SCHOOL)).toBe('10:00');
+    expect(timeOfDayAt(early, undefined, morningEndsAt(early, DEFAULT_SCHOOL))).toBe('morning');
+    const sat = at('2026-12-12', 10, 0);
+    expect(timeOfDayAt(sat, undefined, morningEndsAt(sat, DEFAULT_SCHOOL))).toBe('afternoon');
+  });
+  it('never after 10 am, even with a late school leave time', () => {
+    expect(morningEndsAt(at('2026-12-07', 8), { ...DEFAULT_SCHOOL, leaveAt: '09:30' })).toBe('10:00');
   });
 });
 
