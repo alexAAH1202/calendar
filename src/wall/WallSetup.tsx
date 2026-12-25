@@ -1,3 +1,4 @@
+import { WeatherSetup } from '../weather/WeatherSetup';
 import { useState } from 'react';
 import { useStore } from '../data/StoreContext';
 import { LAYOUTS, SCREEN_SIZES, isPhoneLayout, readLayout, readScreenSize, screenSides, setLayout, setScreenSize, type Layout, type ScreenSize } from './uiScale';
@@ -26,6 +27,7 @@ export function WallSetup({ wakeLockHeld }: { wakeLockHeld?: boolean }) {
         This screen: {screenSides().long} × {screenSides().short} at {window.devicePixelRatio}× pixels, drawn {window.innerWidth} wide · {isPhoneLayout() ? 'phone' : 'wall'} layout.
       </p>
     </section>
+    <WeatherSetup />
     <section className="panel" aria-label="School mornings">
       <h3>School mornings</h3>
       <p className="panel-text">

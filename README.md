@@ -438,3 +438,7 @@ Parent → People → Adults: tick "Own routine list on the wall" for an adult (
 ## Adding events from the home screen
 
 On Today, tap an empty part of the calendar panel (today's or tomorrow's section) or "+ Add an event" to add an event on that day; tap an event to open it. New events last 1 hour; changing the start time moves the end with it, keeping the length (which can be changed).
+
+## Weather
+
+Parent → Wall → Weather: search for the suburb and pick it (Open-Meteo, free, no key; `settings/weather`). Today (and the phone's Day list) shows one line for the whole day, kept until midnight: now, the day's top, **tonight's low** (7 pm–6 am, for short or long pyjamas) and the chance of rain (7 am–9 pm). The children's morning lists get **Hat, Water bottle, Sunscreen** when the top reaches the hot-day temperature (25° by default) and **Raincoat** when the chance of rain reaches 50%; both are set in the same panel, and the steps can be turned off. The forecast is fetched every 30 minutes and kept in the browser for when the Wi-Fi drops.

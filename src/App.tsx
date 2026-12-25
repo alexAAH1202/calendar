@@ -2,6 +2,7 @@ import { isPhoneLayout } from './wall/uiScale';
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { CalendarProvider } from './calendar/CalendarContext';
 import { LeaveProvider } from './now/LeaveContext';
+import { WeatherProvider } from './weather/WeatherContext';
 import { emailKey } from './calendar/useCalendar';
 import { useAuth } from './auth/useAuth';
 import { parentOf, useFamily } from './auth/useFamily';
@@ -38,7 +39,9 @@ function Routine({ store, parentTools, family = LOCAL_FAMILY }: { store: FamilyS
       <FamilyInfoContext.Provider value={family}>
         <CalendarProvider>
           <LeaveProvider>
-            <WallScreen isPhone={isPhone()} parentTools={parentTools} />
+            <WeatherProvider>
+              <WallScreen isPhone={isPhone()} parentTools={parentTools} />
+            </WeatherProvider>
           </LeaveProvider>
         </CalendarProvider>
       </FamilyInfoContext.Provider>

@@ -1211,3 +1211,11 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 
 .lane-track--add { cursor: pointer; }
 
+
+/* Today's weather beside Dinner tonight: one slim line, kept all day. */
+.weather-strip { display: flex; align-items: center; gap: 10px; padding: 4px 16px; border-radius: var(--radius); background: #eaf4fb; border: 2px solid #bcdcf0; min-width: 0; }
+.weather-icon { font-size: 26px; }
+.weather-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 18px; font-weight: 700; color: var(--text); }
+.weather-now { font-size: 22px; font-weight: 800; }
+.weather-part { white-space: nowrap; }
+.today-strip:not(:has(.dinner-tonight)) { grid-template-columns: minmax(0, 1fr); }

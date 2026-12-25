@@ -5,6 +5,7 @@ import { displaySteps } from '../data/display';
 import { PALETTES, TEXT_SIZES, profileOf } from '../data/profile';
 import { SEED_ROUTINE } from '../data/seed';
 import { useStore } from '../data/StoreContext';
+import { useWeather } from '../weather/WeatherContext';
 import { AFTERNOON_SHOWN_FROM, isAllDay, listLabel, listTimeFor, routineId } from '../data/timeOfDay';
 import type { Person, Routine, TimeOfDay } from '../data/types';
 import { useCompletion } from '../data/useCompletion';
@@ -49,7 +50,10 @@ export function ChildColumn({ person, day, tod: nowTod, now, resting = false }: 
   const doneMessage = person.role === 'child' ? schoolDoneMessage(now, tod, school) : undefined;
   const routine = set.routines[seed.id];
   const rests = resting && !isAllDay(person);
-  const steps = rests ? [] : forSchoolDay(routine?.steps ?? [], isSchoolDay(now, school));
+  const weather = useWeather();
+  // Children's morning lists also get hat, water bottle, sunscreen or raincoat from today's weather.
+  const extra = person.role === 'child' && tod === 'morning' ? weather.steps : [];
+  const steps = rests ? [] : [...forSchoolDay(routine?.steps ?? [], isSchoolDay(now, school)), ...extra];
   const visible = displaySteps(steps, done, profile.completedBehaviour);
   const allDone = steps.length > 0 && steps.every((s) => done.has(s.id));
 

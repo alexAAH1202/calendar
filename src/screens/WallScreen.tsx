@@ -21,6 +21,7 @@ import { DayAgenda } from './DayAgenda';
 import { RoutinesBoard } from './RoutinesBoard';
 import { WhoPicker } from '../components/WhoPicker';
 import { SetupScreen } from './SetupScreen';
+import { WeatherStrip } from '../weather/WeatherStrip';
 import { DinnerTonight } from '../meals/DinnerTonight';
 import { MealsView } from '../meals/MealsView';
 import { inSleepWindow } from '../wall/schedule';
@@ -155,6 +156,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
       ) : calendar.configured ? (
         <>
           <div className="today-strip">
+            <WeatherStrip />
             <DinnerTonight now={now} />
           </div>
           {listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
@@ -165,7 +167,10 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
         </>
       ) : (
         <>
-          <DinnerTonight now={now} />
+          <div className="today-strip">
+            <WeatherStrip />
+            <DinnerTonight now={now} />
+          </div>
           {listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
           <ChildBoard children={shownKids} day={day} tod={tod} now={now} resting={!listsNow} />
         </>
