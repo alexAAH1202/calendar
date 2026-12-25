@@ -9,6 +9,14 @@ export const TIME_LABELS: Record<TimeOfDay, string> = {
 /** Hours (local) at which the afternoon and evening routines take over. */
 export const DEFAULT_BOUNDS = { afternoon: 12, evening: 17 };
 
+/** The home screen shows the afternoon lists from 4 pm (between the morning list and then, no list). */
+export const AFTERNOON_SHOWN_FROM = 16;
+
+/** Whether the home screen shows the routine lists at this time. */
+export function listsShownAt(tod: TimeOfDay, date: Date): boolean {
+  return !(tod === 'afternoon' && date.getHours() < AFTERNOON_SHOWN_FROM);
+}
+
 /**
  * The routine for this time. `morningEnds` ("HH:mm", e.g. an hour after leaving for school) ends the
  * morning list early, so an unfinished list does not stay up all morning.

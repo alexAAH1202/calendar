@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { timeOfDayAt } from '../data/timeOfDay';
+import { listsShownAt, timeOfDayAt } from '../data/timeOfDay';
 import { DEFAULT_SCHOOL, morningEndsAt } from './school';
 import { nextForMaps } from './LeaveContext';
 import type { CalEvent } from '../calendar/types';
@@ -34,5 +34,14 @@ describe('which event Maps is asked about', () => {
     expect(nextForMaps([ev('past', 9), ev('b', 15), ev('a', 13)], now, {}, s)?.id).toBe('a');
     expect(nextForMaps([ev('a', 13), ev('b', 15)], now, { a: 20 }, s)?.id).toBe('b');
     expect(nextForMaps([ev('a', 13, '')], now, {}, s)).toBeUndefined();
+  });
+});
+
+describe('afternoon lists on the home screen', () => {
+  it('show from 4 pm only', () => {
+    expect(listsShownAt('afternoon', at('2026-12-07', 15, 59))).toBe(false);
+    expect(listsShownAt('afternoon', at('2026-12-07', 16, 0))).toBe(true);
+    expect(listsShownAt('morning', at('2026-12-07', 7))).toBe(true);
+    expect(listsShownAt('evening', at('2026-12-07', 18))).toBe(true);
   });
 });

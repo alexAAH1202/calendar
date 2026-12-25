@@ -9,7 +9,7 @@ import { HoldButton } from '../components/HoldButton';
 import { Tabs } from '../components/Tabs';
 import { useIdleExit } from '../components/useIdleExit';
 import { useStore } from '../data/StoreContext';
-import { timeOfDayAt } from '../data/timeOfDay';
+import { listsShownAt, timeOfDayAt } from '../data/timeOfDay';
 import { DEFAULT_SCHOOL, morningEndsAt, type SchoolSettings } from '../now/school';
 import { useSettingsDoc } from '../now/useSettingsDoc';
 import { usePeople } from '../data/usePeople';
@@ -52,6 +52,8 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
   const day = dayKey(now);
   const school = useSettingsDoc<SchoolSettings>(store, 'school', DEFAULT_SCHOOL).value;
   const tod = timeOfDayAt(now, undefined, morningEndsAt(now, school));
+  // Home screen: no lists between the end of the morning list and 4 pm.
+  const listsNow = listsShownAt(tod, now);
   const { children, adults, listPeople, loaded } = usePeople(store);
   const [setup, setSetup] = useState(false);
   // Phones open on the family's Day list; the wall on Today. A home-screen shortcut can open another tab
@@ -155,17 +157,17 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
           <div className="today-strip">
             <DinnerTonight now={now} />
           </div>
-          {listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
+          {listsNow && listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
           <div className="today-layout">
             <TodayPanel now={now} selected={panelDay ?? now} onSelect={setPanelDay} />
-            <ChildBoard children={shownKids} day={day} tod={tod} now={now} hideEmpty />
+            {listsNow && <ChildBoard children={shownKids} day={day} tod={tod} now={now} hideEmpty />}
           </div>
         </>
       ) : (
         <>
           <DinnerTonight now={now} />
-          {listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
-          <ChildBoard children={shownKids} day={day} tod={tod} now={now} hideEmpty />
+          {listsNow && listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
+          {listsNow && <ChildBoard children={shownKids} day={day} tod={tod} now={now} hideEmpty />}
         </>
       )}
     </main>
