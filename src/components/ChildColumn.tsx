@@ -36,7 +36,7 @@ export function ChildColumn({ person, day, tod, now }: { person: Person; day: st
   const palette = PALETTES[profile.palette];
   const school = useSettingsDoc<SchoolSettings>(store, 'school', DEFAULT_SCHOOL).value;
   // School mornings: finishing the list earns the family's message (e.g. the iPad in the car).
-  const doneMessage = schoolDoneMessage(now, tod, school);
+  const doneMessage = person.role === 'child' ? schoolDoneMessage(now, tod, school) : undefined;
   const routine = set.routines[seed.id];
   const steps = forSchoolDay(routine?.steps ?? [], isSchoolDay(now, school));
   const visible = displaySteps(steps, done, profile.completedBehaviour);
@@ -86,7 +86,7 @@ export function ChildColumn({ person, day, tod, now }: { person: Person; day: st
         <span className="child-tod">{TIME_LABELS[tod]}</span>
       </header>
       <div className="column-stats">
-        <RewardBar personId={person.id} onlyAfterChore />
+        {person.role === 'child' && <RewardBar personId={person.id} onlyAfterChore />}
         {steps.length > 0 && set.loaded && dayLoaded && (
           <div className="progress" aria-label={progressText(doneCount, steps.length)}>
             <span className="progress-text">{progressText(doneCount, steps.length)}</span>

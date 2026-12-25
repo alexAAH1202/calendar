@@ -52,7 +52,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
   const day = dayKey(now);
   const school = useSettingsDoc<SchoolSettings>(store, 'school', DEFAULT_SCHOOL).value;
   const tod = timeOfDayAt(now, undefined, morningEndsAt(now, school));
-  const { children, adults, loaded } = usePeople(store);
+  const { children, adults, listPeople, loaded } = usePeople(store);
   const [setup, setSetup] = useState(false);
   // Phones open on the family's Day list; the wall on Today. A home-screen shortcut can open another tab
   // (?view=braindump&capture=1 opens the brain dump ready to type).
@@ -99,14 +99,14 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
 
   if (setup) {
     return (
-      <SetupScreen people={children} adults={adults} familyPanel={parentTools} onExit={exitSetup} header={dateLine} currentTod={tod}
+      <SetupScreen people={children} adults={adults} listPeople={listPeople} familyPanel={parentTools} onExit={exitSetup} header={dateLine} currentTod={tod}
         wakeLockHeld={isPhone ? undefined : wakeLockHeld} />
     );
   }
 
   const childView = view === 'today' || view === 'agenda' || view === 'routines';
-  const shownKids = who === 'all' ? children : children.filter((c) => c.id === who);
-  const whoPicker = <WhoPicker children={children} value={children.some((c) => c.id === who) ? who : 'all'} onChange={setWho} />;
+  const shownKids = who === 'all' ? listPeople : listPeople.filter((c) => c.id === who);
+  const whoPicker = <WhoPicker children={listPeople} value={listPeople.some((c) => c.id === who) ? who : 'all'} onChange={setWho} />;
   return (
     <main className={`screen ${childView ? 'screen--child' : ''} screen--wide ${view === 'today' || (view === 'routines' && !isPhone) ? 'screen--fit' : ''}`}>
       <header className="screen-header">
@@ -135,7 +135,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
       </header>
 
       {view === 'agenda' ? (
-        <DayAgenda children={children} now={now} />
+        <DayAgenda children={children} routinePeople={listPeople} now={now} />
       ) : view === 'routines' ? (
         <RoutinesBoard children={shownKids} day={day} now={now} currentTod={tod} who={whoPicker} />
       ) : view === 'chores' ? (
@@ -155,7 +155,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
           <div className="today-strip">
             <DinnerTonight now={now} />
           </div>
-          {children.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
+          {listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
           <div className="today-layout">
             <TodayPanel now={now} selected={panelDay ?? now} onSelect={setPanelDay} />
             <ChildBoard children={shownKids} day={day} tod={tod} now={now} />
@@ -164,7 +164,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
       ) : (
         <>
           <DinnerTonight now={now} />
-          {children.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
+          {listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
           <ChildBoard children={shownKids} day={day} tod={tod} now={now} />
         </>
       )}

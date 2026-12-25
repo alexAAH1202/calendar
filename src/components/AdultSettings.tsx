@@ -25,9 +25,9 @@ export function AdultSettings({ adults, everyone }: { adults: Person[]; everyone
 
   return (
     <section className="panel" aria-label="Adults on the calendar">
-      <h3>Adults on the calendar</h3>
+      <h3>Adults</h3>
       <p className="panel-text">
-        Each adult gets a row on the family timeline, so events can be marked as theirs whoever added them. They do not need to sign in.
+        Each adult gets a row on the family timeline, so events can be marked as theirs whoever added them. They do not need to sign in. Tick “Own routine list” to give them a list beside the children’s (edit it in Routines).
       </p>
       <ul className="adult-list">
         {adults.map((a) => (
@@ -46,6 +46,10 @@ export function AdultSettings({ adults, everyone }: { adults: Person[]; everyone
                 </button>
               ))}
             </span>
+            <label className="check">
+              <input type="checkbox" checked={!!a.hasList} onChange={(e) => void store.updatePerson(a.id, { hasList: e.target.checked })} />
+              <span>Own routine list on the wall</span>
+            </label>
             <ConfirmButton className="pill" confirmText="Tap again to remove" onConfirm={() => void store.deletePerson(a.id, [])}>Remove</ConfirmButton>
             {picking === a.id && (
               <div className="adult-picker">

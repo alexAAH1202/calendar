@@ -429,3 +429,7 @@ Parent → Wall → Screen size and Layout, kept on each device.
 - **Touch screens (Android):** the page width is set in the viewport, and the browser scales it to fill the screen. Automatic draws the wall at 60% (the size chosen for the family's 22" screen); phones stay at 100%. A percentage lays out at the screen's own width divided by it (50% = twice as wide, half the text size).
 - **Desktop browsers:** CSS zoom instead (Automatic: 60% on screens 1700 px wide or more). Full-height layouts divide by `--ui-zoom`, and drag positions are corrected (`zoomModifier`, `overlayZoomModifier` in `src/wall/uiScale.ts`).
 - On big screens the settings panels lay their options out in columns.
+
+## A routine list for an adult
+
+Parent → People → Adults: tick "Own routine list on the wall" for an adult (e.g. Andrew). They get a column beside the children on Today and Routines, a chip in the Both/Everyone picker, their steps on the phone's Day list, and a list to edit in Parent → Routines. Adults' columns have no stars bar and no school "iPad" message. Stored as `hasList` on the person.

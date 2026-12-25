@@ -28,5 +28,8 @@ export function usePeople(store: FamilyStore) {
     .map((p) => ({ ...p, colour: personColour(p.colour) }))
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name));
 
-  return { children, adults, loaded };
+  /** Everyone with a routine list on the wall: the children, then adults who have one switched on. */
+  const listPeople = [...children, ...adults.filter((a) => a.hasList)];
+
+  return { children, adults, listPeople, loaded };
 }

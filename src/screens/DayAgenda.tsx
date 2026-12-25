@@ -38,7 +38,8 @@ interface AgendaItem {
  * steps and chores still to do, then what is completed. Each card is tinted with
  * its person's colour and carries their initial.
  */
-export function DayAgenda({ children, now }: { children: Person[]; now: Date }) {
+export function DayAgenda({ children, routinePeople, now }: { children: Person[]; routinePeople?: Person[]; now: Date }) {
+  const listers = routinePeople ?? children;
   const store = useStore();
   const cal = useCalendarData();
   const { parents } = useFamilyInfo();
@@ -52,18 +53,18 @@ export function DayAgenda({ children, now }: { children: Person[]; now: Date }) 
     ...children,
     ...parents.map((p): Person => ({ id: p.id, name: p.name, role: 'parent', colour: PARENT_COLOUR })),
   ];
-  const routines = useRoutineSet(store, children.flatMap((c) => TIMES_OF_DAY.map((t) => seedFor(c.id, t))));
-  const days = useDocs<{ doneStepIds?: string[]; starredStepIds?: string[] }>(store, children.map((c) => ['days', dayDocId(today, c.id)]));
+  const routines = useRoutineSet(store, listers.flatMap((c) => TIMES_OF_DAY.map((t) => seedFor(c.id, t))));
+  const days = useDocs<{ doneStepIds?: string[]; starredStepIds?: string[] }>(store, listers.map((c) => ['days', dayDocId(today, c.id)]));
   const chores = useDocs<{ items?: Chore[] }>(store, people.map((p) => ['chores', p.id]));
 
   const school = useSettingsDoc<SchoolSettings>(store, 'school', DEFAULT_SCHOOL).value;
   const items: AgendaItem[] = [];
   if (isToday) {
     for (const tod of TIMES_OF_DAY) {
-      const lists = children.map((c) => forSchoolDay(routines.routines[routineId(c.id, tod)]?.steps ?? [], isSchoolDay(new Date(), school)));
+      const lists = listers.map((c) => forSchoolDay(routines.routines[routineId(c.id, tod)]?.steps ?? [], isSchoolDay(new Date(), school)));
       const longest = Math.max(0, ...lists.map((l) => l.length));
       for (let i = 0; i < longest; i++) {
-        children.forEach((c, ci) => {
+        listers.forEach((c, ci) => {
           const step = lists[ci][i];
           if (!step) return;
           const rec = days.docs[`days/${dayDocId(today, c.id)}`];

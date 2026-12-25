@@ -56,6 +56,8 @@ export interface Person {
   sensory?: Partial<SensoryProfile>;
   /** Display order of children on the wall. */
   order?: number;
+  /** Adults: has their own routine list on the wall, beside the children's. */
+  hasList?: boolean;
 }
 
 export interface Template {

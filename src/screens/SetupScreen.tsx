@@ -19,6 +19,8 @@ interface Props {
   people: Person[];
   /** Adults with a row on the calendar timeline (no account needed). */
   adults: Person[];
+  /** Everyone with a routine list (children and adults who have one). */
+  listPeople?: Person[];
   /** The family panel (invite, sign out); missing when running on one device only. */
   familyPanel?: ReactNode;
   onExit: () => void;
@@ -29,7 +31,7 @@ interface Props {
 }
 
 /** Parent: setting up the app. Children and their settings, the calendar connection, the family. */
-export function SetupScreen({ people, adults, familyPanel, onExit, header, wakeLockHeld, currentTod }: Props) {
+export function SetupScreen({ people, adults, listPeople, familyPanel, onExit, header, wakeLockHeld, currentTod }: Props) {
   const store = useStore();
   const [section, setSection] = useState<Section>('children');
   const [childId, setChildId] = useState<string | undefined>(people[0]?.id);
@@ -72,7 +74,7 @@ export function SetupScreen({ people, adults, familyPanel, onExit, header, wakeL
       </div>
 
       {section === 'routines' ? (
-        <RoutinesView children={people} currentTod={currentTod} />
+        <RoutinesView children={listPeople ?? people} currentTod={currentTod} />
       ) : section === 'calendar' ? (
         <>
           <CalendarSetup />
