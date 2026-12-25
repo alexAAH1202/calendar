@@ -21,7 +21,6 @@ import { DayAgenda } from './DayAgenda';
 import { RoutinesBoard } from './RoutinesBoard';
 import { WhoPicker } from '../components/WhoPicker';
 import { SetupScreen } from './SetupScreen';
-import { ColesButton } from '../wall/ColesButton';
 import { DinnerTonight } from '../meals/DinnerTonight';
 import { MealsView } from '../meals/MealsView';
 import { inSleepWindow } from '../wall/schedule';
@@ -143,9 +142,6 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
         <ChoresView children={children} day={day} />
       ) : view === 'braindump' ? (
         <section className="edit-surface" aria-label="Brain dump">
-          <div className="editor-row editor-row--end">
-            <ColesButton />
-          </div>
           <BrainDump capture={capturing} />
         </section>
       ) : view === 'meals' ? (

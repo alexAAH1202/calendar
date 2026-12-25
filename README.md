@@ -154,7 +154,7 @@ between children; Undo reverses it (the Routines tab now loads every child's lis
   served from the cache. New versions wait: the wall loads them at the nightly reload, a phone shows
   "Update ready", and Parent → Wall has a button. Orientation is "any", not the spec's "landscape", because parents
   install it on phones too; the tablet stays landscape by itself.
-- **Groceries:** "🛒 Coles groceries" on the Brain dump tab opens coles.com.au (the Coles app if Android hands the
+- **Groceries:** "🛒 Coles groceries" on Meals → Shopping opens coles.com.au (the Coles app if Android hands the
   link to it).
 
 ## Phase 6 acceptance test
