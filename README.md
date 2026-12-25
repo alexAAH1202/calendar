@@ -450,4 +450,4 @@ Parent → Wall → Weather: search for the suburb and pick it (Open-Meteo, free
 
 ## Another app on the wall
 
-Parent → Wall → Another app on the wall: a tab name (e.g. "Life") and an https link. The tab appears in the top menu and opens that app on its own (a Chrome tab over the wall app), because its Google sign-in does not work inside another page; Back or closing it returns to the calendar. The link is kept in the family's settings (`settings/otherApp`), not in this repository.
+Parent → Wall → Another app on the wall: a tab name (e.g. "Sorted", the default; the tab shows Sorted's four-shape mark, drawn as SVG) and an https link. The tab appears in the top menu and opens that app on its own (a Chrome tab over the wall app), because its Google sign-in does not work inside another page; Back or closing it returns to the calendar. The link is kept in the family's settings (`settings/otherApp`), not in this repository.

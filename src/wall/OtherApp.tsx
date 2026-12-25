@@ -11,7 +11,7 @@ export const validAppUrl = (url: string) => /^https:\/\/[^\s/]+\.[^\s/]+(\/\S*)?
 export function useOtherApp() {
   const s = useSettingsDoc<OtherAppSettings>(useStore(), 'otherApp', NONE);
   const on = validAppUrl(s.value.url);
-  return { ...s, on, name: s.value.name.trim() || 'Life' };
+  return { ...s, on, name: s.value.name.trim() || 'Sorted' };
 }
 
 /**
@@ -47,12 +47,24 @@ export function OtherAppSetup() {
       <h3>Another app on the wall</h3>
       <p className="panel-text">Adds a tab to the wall’s top menu that opens another family app (an https link) on its own, so its Google sign-in works. Back, or closing it, returns to the calendar.</p>
       <div className="editor-row editor-row--start">
-        <label className="inline-field">Tab name<input id="other-app-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Life" /></label>
+        <label className="inline-field">Tab name<input id="other-app-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Sorted" /></label>
         <label className="inline-field" style={{ flex: '1 1 420px' }}>Link<input id="other-app-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" /></label>
         <button type="button" className="btn btn--primary" disabled={!ok} onClick={() => app.change({ name: name.trim(), url: url.trim() })}>Save</button>
         {app.on && <button type="button" className="pill" onClick={() => { setName(''); setUrl(''); app.change({ name: '', url: '' }); }}>Remove the tab</button>}
       </div>
       {!ok && <p className="notice notice--info">The link must start with https://</p>}
     </section>
+  );
+}
+
+/** Sorted's mark, drawn sharp at any size: rounded squares and circles in its colours. */
+export function SortedIcon() {
+  return (
+    <svg className="sorted-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
+      <rect x="2" y="2" width="9" height="9" rx="2.6" fill="#5b4be1" />
+      <circle cx="17.5" cy="6.5" r="4.5" fill="#f59f2a" />
+      <circle cx="6.5" cy="17.5" r="4.5" fill="#13865a" />
+      <rect x="13" y="13" width="9" height="9" rx="2.6" fill="#cf3448" />
+    </svg>
   );
 }

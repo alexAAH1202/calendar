@@ -21,7 +21,7 @@ import { DayAgenda } from './DayAgenda';
 import { RoutinesBoard } from './RoutinesBoard';
 import { WhoPicker } from '../components/WhoPicker';
 import { SetupScreen } from './SetupScreen';
-import { OtherAppView, openOtherApp, useOtherApp } from '../wall/OtherApp';
+import { OtherAppView, SortedIcon, openOtherApp, useOtherApp } from '../wall/OtherApp';
 import { WeatherStrip } from '../weather/WeatherStrip';
 import { DinnerTonight } from '../meals/DinnerTonight';
 import { MealsView } from '../meals/MealsView';
@@ -125,7 +125,7 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
             { value: 'meals', label: 'Meals', icon: '🍽' },
             { value: 'week', label: 'Calendar', icon: '🗓️' },
             { value: 'month', label: 'Month', icon: '📅' },
-            ...(otherApp.on ? [{ value: 'app' as const, label: otherApp.name, icon: '🧭' }] : []),
+            ...(otherApp.on ? [{ value: 'app' as const, label: otherApp.name, icon: <SortedIcon /> }] : []),
           ]} />
         <div className="header-controls">
           {isPhone && updateReady && (

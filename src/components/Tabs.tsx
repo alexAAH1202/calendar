@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 interface Props<T extends string> {
   label: string;
   value: T;
-  options: { value: T; label: ReactNode; icon?: string }[];
+  options: { value: T; label: ReactNode; icon?: ReactNode }[];
   onChange: (value: T) => void;
   /** Large tabs with a symbol above the label. */
   withIcons?: boolean;
