@@ -36,7 +36,7 @@ html, body {
 body { background: var(--bg); }
 
 .screen {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--ui-zoom, 1));
   padding: 24px 40px 40px;
   max-width: 1200px;
   margin: 0 auto;
@@ -744,7 +744,7 @@ h1 { font-weight: 800; letter-spacing: -0.01em; }
 }
 .sheet {
   width: min(680px, 100%);
-  max-height: calc(100vh - 32px);
+  max-height: calc(100vh / var(--ui-zoom, 1) - 32px);
   overflow-y: auto;
   background: #fff;
   border-radius: 28px;
@@ -1007,7 +1007,7 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 }
 
 /* Today on the wall fits the screen exactly: each child's list scrolls inside its own column. */
-.screen--fit { height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 16px; }
+.screen--fit { height: calc(100vh / var(--ui-zoom, 1)); height: calc(100dvh / var(--ui-zoom, 1)); min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 16px; }
 .screen--fit > .today-layout, .screen--fit > .child-board { flex: 1 1 auto; min-height: 0; }
 .screen--fit .today-layout { align-items: stretch; }
 .screen--fit .today-layout > .child-board { height: 100%; min-height: 0; align-items: stretch; }
@@ -1196,3 +1196,9 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; color
 /* On a phone the chosen text size is scaled down a little, so steps fit the narrow column. */
 @media (max-width: 899px) { .child-column .step-title { font-size: calc(var(--child-text) * 0.8); } }
 .event-leave { display: block; font-weight: 800; color: var(--text); font-size: 0.95em; }
+
+/* Big screens: settings panels lay their options out in columns, so less scrolling. */
+@media (min-width: 1300px) {
+  .screen--edit .panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 0 40px; align-items: start; }
+  .screen--edit .panel > :is(h2, h3, .tabs, .panel-text, .notice, .hint, ul, ol, form, .edit-list, .steps, .sheet-actions) { grid-column: 1 / -1; }
+}

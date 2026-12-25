@@ -1,3 +1,4 @@
+import { zoomModifier } from '../wall/uiScale';
 import {
   DndContext,
   KeyboardSensor,
@@ -41,7 +42,7 @@ export function EditList<T extends ListItem>({
   };
 
   return (
-    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd} modifiers={[zoomModifier]}>
       <SortableContext items={steps.map((s) => s.id)} strategy={verticalListSortingStrategy}>
         <ol className="steps">
           {steps.map((step, i) => (

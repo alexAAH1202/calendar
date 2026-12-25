@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { useStore } from '../data/StoreContext';
+import { SCREEN_SIZES, readScreenSize, setScreenSize, type ScreenSize } from './uiScale';
 import { Tabs } from '../components/Tabs';
 import { reloadApp } from './pwa';
 import { useUpdateReady } from './useUpdateReady';
@@ -11,8 +13,14 @@ export function WallSetup({ wakeLockHeld }: { wakeLockHeld?: boolean }) {
   const { settings, change } = useWallSettings(useStore());
   const updateReady = useUpdateReady();
   const school = useSettingsDoc<SchoolSettings>(useStore(), 'school', DEFAULT_SCHOOL);
+  const [size, setSize] = useState<ScreenSize>(readScreenSize);
   return (
     <>
+    <section className="panel" aria-label="Screen size">
+      <h3>Screen size</h3>
+      <p className="panel-text">How big everything is drawn on this screen (each tablet or phone keeps its own). Automatic makes big screens smaller so everything fits without scrolling.</p>
+      <Tabs<ScreenSize> label="Screen size" value={size} onChange={(v) => { setSize(v); setScreenSize(v); }} options={SCREEN_SIZES} />
+    </section>
     <section className="panel" aria-label="School mornings">
       <h3>School mornings</h3>
       <p className="panel-text">

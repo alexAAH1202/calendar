@@ -1,3 +1,4 @@
+import { zoomModifier } from '../wall/uiScale';
 import {
   DndContext,
   KeyboardSensor,
@@ -193,7 +194,7 @@ export function BrainDump({ capture = false }: { capture?: boolean }) {
       )}
 
       {!list.loaded ? <p className="hint">Loading…</p> : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd} modifiers={[zoomModifier]}>
           <div className="dump-groups">
             {PRIORITIES.map((p) => (
               <DumpGroup key={p} priority={p} items={inGroup(items, p).filter(visible)} {...rowProps} />

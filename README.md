@@ -420,3 +420,7 @@ Screens never touch storage directly; they use the hooks in `src/data/`, which t
 - `FIREBASE_TOKEN`: run `npx firebase-tools login:ci` on any computer with a browser and paste the token it prints.
 
 After a deploy, reload the app twice (service worker).
+
+## Screen size (big screens)
+
+Parent → Wall → Screen size draws everything smaller or bigger on that device only (kept on the device). Automatic draws screens 1700 px wide or more (a 22" screen) at 75%, and leaves tablets and phones at full size. It uses CSS zoom on the page; full-height layouts divide by `--ui-zoom`, and drag positions are corrected (`zoomModifier`, `overlayZoomModifier` in `src/wall/uiScale.ts`). On big screens the settings panels lay their options out in columns.

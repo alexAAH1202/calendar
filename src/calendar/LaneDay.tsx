@@ -1,3 +1,4 @@
+import { overlayZoomModifier } from '../wall/uiScale';
 import { addDays, format, isSameDay } from 'date-fns';
 import { DndContext, DragOverlay, MouseSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { Fragment, useState, type CSSProperties, type ReactNode } from 'react';
@@ -133,7 +134,7 @@ export function LaneDay({ day, now, onEdit, window: shared }: { day: Date; now: 
             );
           })}
         </div>
-        <DragOverlay>{dragging && <div className="lane-drag">{dragging.title}</div>}</DragOverlay>
+        <DragOverlay modifiers={[overlayZoomModifier]}>{dragging && <div className="lane-drag">{dragging.title}</div>}</DragOverlay>
         </DndContext>
       </div>
     </section>
