@@ -5,7 +5,7 @@ import { displaySteps } from '../data/display';
 import { PALETTES, TEXT_SIZES, profileOf } from '../data/profile';
 import { SEED_ROUTINE } from '../data/seed';
 import { useStore } from '../data/StoreContext';
-import { TIME_LABELS, routineId } from '../data/timeOfDay';
+import { listLabel, listTimeFor, routineId } from '../data/timeOfDay';
 import type { Person, Routine, TimeOfDay } from '../data/types';
 import { useCompletion } from '../data/useCompletion';
 import { useRoutineSet } from '../data/useRoutineSet';
@@ -27,7 +27,7 @@ export function seedFor(personId: string, tod: TimeOfDay): Routine {
 }
 
 /** One child's current routine on the wall, drawn with that child's sensory profile. */
-export function ChildColumn({ person, day, tod, now, hideWhenEmpty = false }: {
+export function ChildColumn({ person, day, tod: nowTod, now, hideWhenEmpty = false }: {
   person: Person;
   day: string;
   tod: TimeOfDay;
@@ -37,6 +37,9 @@ export function ChildColumn({ person, day, tod, now, hideWhenEmpty = false }: {
 }) {
   const store = useStore();
   const profile = profileOf(person);
+  // Adults have one all-day list; children follow the time of day.
+  const tod = listTimeFor(person, nowTod);
+  const label = listLabel(person, nowTod);
   const seed = seedFor(person.id, tod);
   const set = useRoutineSet(store, [seed]);
   const { done, setStep, loaded: dayLoaded } = useCompletion(store, day, person.id);
@@ -88,11 +91,11 @@ export function ChildColumn({ person, day, tod, now, hideWhenEmpty = false }: {
 
   return (
     <section className={`child-column celebrate-${profile.celebration} ${profile.animation === 'soft' ? 'motion-soft' : 'motion-none'} ${profile.palette === 'contrast' ? 'child-column--contrast' : ''}`} style={style}
-      aria-label={`${person.name}’s ${TIME_LABELS[tod].toLowerCase()}`}>
+      aria-label={`${person.name}’s ${label.toLowerCase()}`}>
       <header className="child-header">
         <Avatar name={person.name} colour={person.colour} image={person.avatar} size={56} />
         <h2>{person.name}</h2>
-        <span className="child-tod">{TIME_LABELS[tod]}</span>
+        <span className="child-tod">{label}</span>
       </header>
       <div className="column-stats">
         {person.role === 'child' && <RewardBar personId={person.id} onlyAfterChore />}
@@ -106,7 +109,7 @@ export function ChildColumn({ person, day, tod, now, hideWhenEmpty = false }: {
       {set.loaded && dayLoaded && (() => {
         // The list's own finish time wins; otherwise, on school mornings, the time to leave for school.
         if (routine?.finishBy) return <FinishBy finishBy={routine.finishBy} now={now} stepsLeft={steps.length - doneCount} />;
-        const leave = tod === 'morning' ? schoolLeaveAt(now, school) : undefined;
+        const leave = nowTod === 'morning' ? schoolLeaveAt(now, school) : undefined;
         return leave ? <FinishBy finishBy={leave} now={now} stepsLeft={steps.length - doneCount} label="Leave for school at" /> : null;
       })()}
       {cheer && (
@@ -119,7 +122,7 @@ export function ChildColumn({ person, day, tod, now, hideWhenEmpty = false }: {
       {!set.loaded || !dayLoaded ? (
         <p className="hint" aria-live="polite">Loading…</p>
       ) : steps.length === 0 ? (
-        <p className="hint">Nothing to do this {TIME_LABELS[tod].toLowerCase()}.</p>
+        <p className="hint">{label === 'All day' ? 'Nothing on the list today.' : `Nothing to do this ${label.toLowerCase()}.`}</p>
       ) : (
         <>
           {profile.layout === 'firstThen' ? (

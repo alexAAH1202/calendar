@@ -9,7 +9,7 @@ import { HoldButton } from '../components/HoldButton';
 import { Tabs } from '../components/Tabs';
 import { useIdleExit } from '../components/useIdleExit';
 import { useStore } from '../data/StoreContext';
-import { listsShownAt, timeOfDayAt } from '../data/timeOfDay';
+import { isAllDay, listsShownAt, timeOfDayAt } from '../data/timeOfDay';
 import { DEFAULT_SCHOOL, morningEndsAt, type SchoolSettings } from '../now/school';
 import { useSettingsDoc } from '../now/useSettingsDoc';
 import { usePeople } from '../data/usePeople';
@@ -108,6 +108,8 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
 
   const childView = view === 'today' || view === 'agenda' || view === 'routines';
   const shownKids = who === 'all' ? listPeople : listPeople.filter((c) => c.id === who);
+  // Home screen: outside list times only the adults' all-day lists show.
+  const boardPeople = listsNow ? shownKids : shownKids.filter(isAllDay);
   const whoPicker = <WhoPicker children={listPeople} value={listPeople.some((c) => c.id === who) ? who : 'all'} onChange={setWho} />;
   return (
     <main className={`screen ${childView ? 'screen--child' : ''} screen--wide ${view === 'today' || (view === 'routines' && !isPhone) ? 'screen--fit' : ''}`}>
@@ -160,14 +162,14 @@ export function WallScreen({ isPhone = false, parentTools }: Props) {
           {listsNow && listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
           <div className="today-layout">
             <TodayPanel now={now} selected={panelDay ?? now} onSelect={setPanelDay} />
-            {listsNow && <ChildBoard children={shownKids} day={day} tod={tod} now={now} hideEmpty />}
+            {boardPeople.length > 0 && <ChildBoard children={boardPeople} day={day} tod={tod} now={now} hideEmpty />}
           </div>
         </>
       ) : (
         <>
           <DinnerTonight now={now} />
           {listsNow && listPeople.length > 1 && <div className="editor-row who-row">{whoPicker}</div>}
-          {listsNow && <ChildBoard children={shownKids} day={day} tod={tod} now={now} hideEmpty />}
+          {boardPeople.length > 0 && <ChildBoard children={boardPeople} day={day} tod={tod} now={now} hideEmpty />}
         </>
       )}
     </main>

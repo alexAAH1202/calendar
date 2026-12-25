@@ -433,7 +433,7 @@ Parent → Wall → Screen size and Layout, kept on each device.
 
 ## A routine list for an adult
 
-Parent → People → Adults: tick "Own routine list on the wall" for an adult (e.g. Andrew). They get a column beside the children on Today and Routines, a chip in the Both/Everyone picker, their steps on the phone's Day list, and a list to edit in Parent → Routines. Adults' columns have no stars bar and no school "iPad" message. Stored as `hasList` on the person.
+Parent → People → Adults: tick "Own routine list on the wall" for an adult (e.g. Andrew). They get a column beside the children on Today and Routines, a chip in the Both/Everyone picker, their steps on the phone's Day list, and a list to edit in Parent → Routines. Adults' columns have no stars bar and no school "iPad" message. An adult's list is one **all-day** list (no morning / afternoon / evening), shown on the home screen all the time; it is stored as their morning routine. Stored as `hasList` on the person.
 
 ## Adding events from the home screen
 
