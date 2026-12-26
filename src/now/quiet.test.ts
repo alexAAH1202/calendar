@@ -46,11 +46,12 @@ describe('afternoon lists on the home screen', () => {
   });
 });
 
-describe('adults’ all-day lists', () => {
-  it('always use the one list', async () => {
-    const { listTimeFor, listLabel } = await import('../data/timeOfDay');
-    expect(listTimeFor({ role: 'parent' }, 'evening')).toBe('morning');
-    expect(listTimeFor({ role: 'child' }, 'evening')).toBe('evening');
-    expect(listLabel({ role: 'parent' }, 'afternoon')).toBe('All day');
+describe('adults’ lists', () => {
+  it('follow the clock: afternoon from noon, evening from 6 pm', async () => {
+    const { listTimeFor } = await import('../data/timeOfDay');
+    expect(listTimeFor({ role: 'parent' }, 'afternoon', at('2026-12-07', 11, 0))).toBe('morning');
+    expect(listTimeFor({ role: 'parent' }, 'morning', at('2026-12-07', 12, 0))).toBe('afternoon');
+    expect(listTimeFor({ role: 'parent' }, 'afternoon', at('2026-12-07', 18, 0))).toBe('evening');
+    expect(listTimeFor({ role: 'child' }, 'afternoon', at('2026-12-07', 11, 0))).toBe('afternoon');
   });
 });

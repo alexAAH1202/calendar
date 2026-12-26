@@ -11,7 +11,7 @@ import { WeekStrip } from '../components/WeekStrip';
 import { dayDocId, dayKey } from '../date/dayKey';
 import { PARENT_COLOUR, useFamilyInfo } from '../data/FamilyInfo';
 import { useStore } from '../data/StoreContext';
-import { routineId, isAllDay, listLabel } from '../data/timeOfDay';
+import { TIME_LABELS, routineId } from '../data/timeOfDay';
 import { TIMES_OF_DAY, type Person } from '../data/types';
 import { useDocs } from '../data/useDocs';
 import { useRoutineSet } from '../data/useRoutineSet';
@@ -64,8 +64,7 @@ export function DayAgenda({ children, routinePeople, now }: { children: Person[]
   const items: AgendaItem[] = [];
   if (isToday) {
     for (const tod of TIMES_OF_DAY) {
-      // Adults' all-day lists are their morning routine; their other times are not used.
-      const lists = listers.map((c) => (isAllDay(c) && tod !== 'morning' ? [] : [
+      const lists = listers.map((c) => ([
         ...forSchoolDay(routines.routines[routineId(c.id, tod)]?.steps ?? [], isSchoolDay(new Date(), school)),
         // Weather and packing steps.
         ...extrasFor(c, tod, now),
@@ -79,7 +78,7 @@ export function DayAgenda({ children, routinePeople, now }: { children: Person[]
           const done = rec?.doneStepIds?.includes(step.id) ?? false;
           const alreadyStarred = rec?.starredStepIds?.includes(step.id) ?? false;
           items.push({
-            key: `${c.id}_${step.id}`, person: c, title: step.title, image: step.image, note: listLabel(c, tod), done,
+            key: `${c.id}_${step.id}`, person: c, title: step.title, image: step.image, note: TIME_LABELS[tod], done,
             // Routine steps earn no stars: treats come from chores.
             onSet: (d) => void store.setStepDone(today, c.id, step.id, d, starChange({ done: d, alreadyStarred, stars: 0 })),
           });

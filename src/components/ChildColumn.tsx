@@ -6,7 +6,7 @@ import { PALETTES, TEXT_SIZES, profileOf } from '../data/profile';
 import { SEED_ROUTINE } from '../data/seed';
 import { useStore } from '../data/StoreContext';
 import { useListExtras } from '../now/useListExtras';
-import { AFTERNOON_SHOWN_FROM, isAllDay, listLabel, listTimeFor, routineId } from '../data/timeOfDay';
+import { AFTERNOON_SHOWN_FROM, TIME_LABELS, adultTimes, listTimeFor, routineId } from '../data/timeOfDay';
 import type { Person, Routine, TimeOfDay } from '../data/types';
 import { useCompletion } from '../data/useCompletion';
 import { useRoutineSet } from '../data/useRoutineSet';
@@ -33,14 +33,14 @@ export function ChildColumn({ person, day, tod: nowTod, now, resting = false }: 
   day: string;
   tod: TimeOfDay;
   now: Date;
-  /** Home screen between lists (10 am to 4 pm): the column stays, with no steps. Adults' all-day lists never rest. */
+  /** Home screen between lists (10 am to 4 pm): the column stays, with no steps. Adults' lists never rest. */
   resting?: boolean;
 }) {
   const store = useStore();
   const profile = profileOf(person);
-  // Adults have one all-day list; children follow the time of day.
-  const tod = listTimeFor(person, nowTod);
-  const label = listLabel(person, nowTod);
+  // Adults' lists follow the clock (afternoon from noon, evening from 6 pm); children's follow the home screen.
+  const tod = listTimeFor(person, nowTod, now);
+  const label = TIME_LABELS[tod];
   const seed = seedFor(person.id, tod);
   const set = useRoutineSet(store, [seed]);
   const { done, setStep, loaded: dayLoaded } = useCompletion(store, day, person.id);
@@ -49,7 +49,7 @@ export function ChildColumn({ person, day, tod: nowTod, now, resting = false }: 
   // School mornings: finishing the list earns the family's message (e.g. the iPad in the car).
   const doneMessage = person.role === 'child' ? schoolDoneMessage(now, tod, school) : undefined;
   const routine = set.routines[seed.id];
-  const rests = resting && !isAllDay(person);
+  const rests = resting && !adultTimes(person);
   // Weather steps on children's mornings, and packing steps for events with something to bring.
   const extra = useListExtras(person, tod, now);
   const steps = rests ? [] : [...forSchoolDay(routine?.steps ?? [], isSchoolDay(now, school)), ...extra];
@@ -127,7 +127,7 @@ export function ChildColumn({ person, day, tod: nowTod, now, resting = false }: 
       ) : rests ? (
         <p className="hint">Nothing to do until {AFTERNOON_SHOWN_FROM > 12 ? AFTERNOON_SHOWN_FROM - 12 : AFTERNOON_SHOWN_FROM} pm.</p>
       ) : steps.length === 0 ? (
-        <p className="hint">{label === 'All day' ? 'Nothing on the list today.' : `Nothing to do this ${label.toLowerCase()}.`}</p>
+        <p className="hint">Nothing to do this {label.toLowerCase()}.</p>
       ) : (
         <>
           {profile.layout === 'firstThen' ? (

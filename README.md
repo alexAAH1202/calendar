@@ -98,7 +98,7 @@ A 🍽 Meals tab with the family's own planner, now shared by every device (Fire
 ## Executive-function helpers
 
 - **Travel time:** any timed event can have a travel time (kept in `eventExtras/{eventId}`, our data, not Google's, so it works on repeating events and read-only calendars too). There is no countdown: an event with travel just says "🚗 Leave 3:40 pm · 20 min drive" (Google Maps is asked about the next event today with a place).
-- **Quiet once a time passes:** a finish-by or leave-for-school countdown disappears when its time is up (no "has passed"). The morning list ends at 10 am at the latest (on school days an hour after the leave time, if that is earlier). From then until 4 pm the children's columns stay on the home screen as "Free time", with no steps; the afternoon lists appear at 4 pm (evening lists from 6 pm). Adults' all-day lists show all the time.
+- **Quiet once a time passes:** a finish-by or leave-for-school countdown disappears when its time is up (no "has passed"). The morning list ends at 10 am at the latest (on school days an hour after the leave time, if that is earlier). From then until 4 pm the children's columns stay on the home screen as "Free time", with no steps; the afternoon lists appear at 4 pm (evening lists from 6 pm). Adults' lists always show (afternoon from noon, evening from 6 pm).
 - **Stars on Today** show only once that child has done a chore today (the Chores tab always shows them).
 - **Finish by:** each routine list can have a finish time (Routines tab). Each child's column shows
   "Finish by 8:20 · 12 min left · 3 steps to go", stronger at 15 and 5 minutes, calm once passed.
@@ -433,7 +433,7 @@ Parent → Wall → Screen size and Layout, kept on each device.
 
 ## A routine list for an adult
 
-Parent → People → Adults: tick "Own routine list on the wall" for an adult (e.g. Andrew). They get a column beside the children on Today and Routines, a chip in the Both/Everyone picker, their steps on the phone's Day list, and a list to edit in Parent → Routines. Adults' columns have no stars bar and no school "iPad" message. An adult's list is one **all-day** list (no morning / afternoon / evening), shown on the home screen all the time; it is stored as their morning routine. Stored as `hasList` on the person.
+Parent → People → Adults: tick "Own routine list on the wall" for an adult (e.g. Andrew). They get a column beside the children on Today and Routines, a chip in the Both/Everyone picker, their steps on the phone's Day list, and a list to edit in Parent → Routines. Adults' columns have no stars bar and no school "iPad" message. An adult's lists follow the clock: morning until noon, afternoon from noon, evening from 6 pm, always shown (no 10 am end and no 4 pm wait like the children's). Stored as `hasList` on the person.
 
 ## Adding events from the home screen
 
@@ -446,7 +446,7 @@ Parent → Wall → Weather: search for the suburb and pick it (Open-Meteo, free
 ## Now on Today, and packing for events
 
 - On Today, events that have finished disappear. The event on now gets a stronger edge and a "Now" label, and a thin red "Now · 10:30 am" line sits above what is still to come. All-day events stay.
-- An event can have **What to bring** ("togs, towel, goggles"; kept in `eventExtras`, so a repeating event keeps it every week). The night before, "🎒 Pack for Swimming: togs, towel, goggles" goes on the evening list of the children it is for (everyone when it is not assigned); that morning, "Take for Swimming: …" goes on their morning list. Adults with an all-day list get both.
+- An event can have **What to bring** ("togs, towel, goggles"; kept in `eventExtras`, so a repeating event keeps it every week). The night before, "🎒 Pack for Swimming: togs, towel, goggles" goes on the evening list of the children it is for (everyone when it is not assigned); that morning, "Take for Swimming: …" goes on their morning list. Adults with a list get them the same way.
 
 ## Another app on the wall
 

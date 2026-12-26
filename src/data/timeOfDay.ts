@@ -9,19 +9,14 @@ export const TIME_LABELS: Record<TimeOfDay, string> = {
 /** Hours (local) at which the afternoon and evening routines take over. */
 export const DEFAULT_BOUNDS = { afternoon: 12, evening: 18 };
 
-/** Adults' lists are one list for the whole day, always shown (stored as their morning routine). */
-export function isAllDay(p: { role: string }): boolean {
+/** Adults' lists follow the clock (afternoon from noon, evening from 6 pm) and always show; children's mornings end by 10 am and their afternoons show from 4 pm. */
+export function adultTimes(p: { role: string }): boolean {
   return p.role === 'parent';
 }
 
-/** The routine a person's list uses now: adults always their all-day list. */
-export function listTimeFor(p: { role: string }, tod: TimeOfDay): TimeOfDay {
-  return isAllDay(p) ? 'morning' : tod;
-}
-
-/** "Morning", or "All day" for an adult's list. */
-export function listLabel(p: { role: string }, tod: TimeOfDay): string {
-  return isAllDay(p) ? 'All day' : TIME_LABELS[tod];
+/** Which of a person's lists is on now: adults by the clock, children as the home screen decided. */
+export function listTimeFor(p: { role: string }, tod: TimeOfDay, now: Date): TimeOfDay {
+  return adultTimes(p) ? timeOfDayAt(now) : tod;
 }
 
 /** The home screen shows the afternoon lists from 4 pm (between the morning list and then, no list). */
